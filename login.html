@@ -8,7 +8,31 @@
   <body>
     <!-- Login Page -->
     <div class="login-page" id="loginPage">
-      <div class="login-content"></div>
+      <div class="login-content">
+        <img src="Franky Logo.png" alt="FCSS logo" class="login-logo" />
+        <h2>Log in to Library</h2>
+        <div class="login-card">
+          <form id="login-form" method="post">
+            <label for="username">Username</label>
+            <input type="text" id="username" required />
+            <label for="password">Password</label>
+            <div class="password-wrapper">
+              <input type="password" id="password" required />
+              <span id="togglePassword" class="eye-icon">
+                <i class="fa-solid fa-eye"></i>
+              </span>
+            </div>
+            <div id="errorMessage" class="error-message"></div>
+            <button type="submit">Login</button>
+            <p><a href="#" id="noAccountLink">No Account?</a></p>
+          </form>
+        </div>
+      </div>
+      <footer class="login-footer">By<i>Leblanc Tsane</i></footer>
+    </div>
+    <div id="noAccountModal">
+      <p>Contact the IT Manager</p>
+      <button id="closeNoAccountModal" type="button">Close</button>
     </div>
   </body>
 </html>
