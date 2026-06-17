@@ -1,0 +1,200 @@
+/* Color Palette */
+:root {
+  --deep-blue: #03204e;
+  --light-gray: #f5f5f5;
+  --deep-blue-dark: #001634;
+  --deep-blue-light: #25406c;
+  --gold: #fbb034;
+}
+
+body,
+html {
+  margin: 0;
+  padding: 0;
+  width: auto;
+  font-family: "Segoe UI", sans-serif;
+  background: var(--light-gray);
+  color: var(--deep-blue-dark);
+}
+
+body {
+  overflow: auto;
+}
+
+body::-webkit-scrollbar {
+  display: none;
+}
+
+/* ===== LOGIN ===== */
+.login-page {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  background: url("waist-portrait-female-africaamerican-student-600nw-2026190900.webp")
+    no repeat center center;
+  background-size: contain;
+  position: relative;
+  padding: 0;
+  background-attachment: fixed;
+  animation: fadeInUp 1.5s ease-out;
+}
+
+.login-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  width: 100%;
+  max-width: 400px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  margin-top: -50px;
+}
+
+.login-content img {
+  width: 150px;
+  height: auto;
+  margin-bottom: 0px;
+  margin-top: -20px;
+  display: block;
+  animation: fadeInUp 1s ease-out;
+}
+
+.login-content h2 {
+  color: rgb(11, 61, 61);
+}
+
+.error-message {
+  color: red;
+  margin-top: -5px;
+  margin-bottom: 5px;
+  font-size: 14px;
+  display: none;
+}
+
+/* Login Card */
+.login-card {
+  background: var(--white);
+  border-radius: 16px;
+  box-shadow: 0 5px 25px rgba(3, 32, 78, 0.1);
+  padding: 20px;
+  width: 90%;
+  max-width: 300px;
+  margin-top: 0;
+  text-align: center;
+  animation: fadeInUp 1.2s ease-out;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 0;
+}
+
+.login-card h3 {
+  text-align: left;
+  font-size: 16px;
+  margin-bottom: -5px;
+  margin-top: 0;
+  font-weight: 600;
+  color: var(--deep-blue-dark);
+}
+
+.login-card input {
+  width: 250px;
+  padding: 8px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid var(--deep-blue-light);
+}
+.login-card button {
+  background: var(--gold);
+  color: var(--deep-blue-dark);
+  border: none;
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+.login-card button:hover {
+  background: var(--deep-blue);
+  color: var(--gold);
+}
+.password-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+}
+.password-wrapper input {
+  width: 250px;
+  padding: 8px;
+  font-size: 14px;
+  border: 1px solid var(--deep-blue-light);
+  margin: 10px 0;
+  border-radius: 8px;
+}
+.eye-icon {
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #333;
+  font-size: 18px;
+}
+#noAccountLink {
+  font-size: 12px;
+  color: #003366;
+  text-decoration: underline;
+}
+#noAccountLink:hover {
+  color: #0055aa;
+}
+
+.login-footer {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 16px;
+  color: var(--deep-blue-dark);
+  position: absolute;
+  bottom: 20px;
+  width: 100%;
+  z-index: 2;
+}
+#noAccountModal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, 0);
+  background: white;
+  border: 1px solid #003366;
+  border-radius: 8px;
+  padding: 24px 32px;
+  z-index: 1000;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
+  font-size: 14px;
+}
+
+.contact {
+  margin: 0 0 12px 0;
+  color: #003366;
+  font-weight: bold;
+}
+
+#closeNoAccountModal {
+  background: #003366;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 18px;
+  cursor: pointer;
+}
