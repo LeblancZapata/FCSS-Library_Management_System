@@ -200,3 +200,120 @@ body::-webkit-scrollbar {
 }
 
 /* ===== DASHBOARD ===== */
+#studentContent {
+  display: none;
+}
+
+#content {
+  padding: 20px;
+}
+
+.dashboard {
+  overflow: auto;
+  width: 100w;
+  height: 100vh;
+  -ms-overflow-style: none;
+}
+
+/* Header */
+header {
+  background: var(--white);
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 6px rgba(3, 32, 78, 0.08);
+  gap: 24px;
+}
+
+#logoutBtn {
+  background-color: var(--gold);
+  border: none;
+  padding: 10px 16px;
+  color: var(--white);
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-left: 20px;
+}
+.main-menu {
+  display: flex;
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.main-menu li {
+  display: inline;
+}
+.main-menu a {
+  text-decoration: none;
+  color: var(--deep-blue);
+  font-weight: 600;
+  padding: 10px 15px;
+  transition:
+    background 0.3s,
+    coloe 0.3s;
+  border-radius: 5px;
+}
+
+.main-menu a:hover,
+.main-menu a.active {
+  background-color: var(--gold);
+  color: var(--deep-blue-dark);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 30px;
+}
+
+.logo img {
+  height: 80px;
+  width: auto;
+}
+
+nav a {
+  margin: 0 15px;
+  text-decoration: none;
+  color: #003865;
+  font-weight: 600;
+}
+
+.hero {
+  text-align: center;
+  padding: 110px 20px;
+  background: url("https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1350&q=80")
+    no-repeat center center;
+  background-size: cover;
+  color: white;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.hero h2 {
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: #ffe066;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.container {
+  display: flex;
+  justify-content: space-between;
+  gap: 0;
+  padding: 20px 0;
+  width: 100%;
+  margin: 0;
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Sidebar */
