@@ -317,3 +317,151 @@ nav a {
 }
 
 /* Sidebar */
+.sidebar {
+  width: 30%;
+  background-color: #fff;
+  padding: 0;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sidebar button {
+  background-color: var(--deep-blue);
+  color: var(--gold);
+  padding: 14px 32px;
+  border: none;
+  font-weight: bold;
+  font-size: 15px;
+  border-radius: 7px;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-left: 10px;
+  margin-right: 10px;
+  box-shadow: 0 2px 6px rgba(3, 32, 78, 0.07);
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+
+.sidebar button:hover {
+  background-color: var(--gold);
+  color: var(--deep-blue-dark);
+}
+
+/* Calendar */
+.calendar {
+  width: 45%;
+  padding: 10px;
+  background-color: var(--white);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(3, 32, 78, 0.06);
+}
+
+.calendar h2 {
+  margin-top: 0;
+  color: #003366;
+}
+
+/* Librarian */
+.librarian {
+  width: 25%;
+  background-color: var(--white);
+  padding: 0;
+  border-radius: 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.librarian h2 {
+  color: var(--gold);
+}
+
+.books {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.book-icon {
+  color: var(--gold);
+  transition:
+    transform 0.3s,
+    color 0.3s;
+  display: inline-block;
+}
+
+.book-big {
+  font-size: 48px;
+}
+
+.book-medium {
+  font-size: 36px;
+}
+.book-small {
+  font-size: 36px;
+}
+.book-small {
+  font-size: 28px;
+}
+.book-stand {
+  transform: rotate(-8deg);
+}
+.book-lie {
+  transform: rotate(90deg) scale(-4deg);
+  color: var(--deep-blue);
+}
+.book-icon:hover {
+  transform: scale(1.2) rotate(-4deg);
+  color: var(--deep-blue);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .container {
+    flex-direction: column;
+    padding: 20px;
+  }
+  .sidebar,
+  .calendar,
+  .librarian {
+    width: 100%;
+  }
+
+  .calendar iframe {
+    height: 250px;
+  }
+}
+
+.contact-block {
+  margin: 30px auto 40px auto;
+  padding: 24px 20px;
+  max-width: 900px;
+  background: #fffbe6;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+  text-align: center;
+  font-size: 1.1rem;
+  color: #333;
+}
+
+.contact-block h2 {
+  color: #fbb034;
+  margin-bottom: 10px;
+}
+
+.contact-block a {
+  color: #003865;
+  text-decoration: underline;
+  font-weight: bold;
+}
+
+/* Footer */
