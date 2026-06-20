@@ -1,10 +1,18 @@
 /* Color Palette */
 :root {
-  --deep-blue: #03204e;
+  --crimson: #c0192c;
+  --crimson-dark: #8c0f1e;
+  --crimson-light: #e8394a;
+  --navy: #1a1a2e;
+  --navy-dark: #0f0f1e;
+  --navy-light: #2a2a4a;
+  --sky: #5ab4e0;
+  --sky-light: #a8d8f0;
   --light-gray: #f5f5f5;
-  --deep-blue-dark: #001634;
-  --deep-blue-light: #25406c;
-  --gold: #fbb034;
+  --gold: #f5c518;
+  --gold-dark: #c49d0a;
+  --white: #ffffff;
+  --text-dark: #1a1a2e;
 }
 
 body,
@@ -14,7 +22,7 @@ html {
   width: auto;
   font-family: "Segoe UI", sans-serif;
   background: var(--light-gray);
-  color: var(--deep-blue-dark);
+  color: var(--text-dark);
 }
 
 body {
@@ -34,7 +42,7 @@ body::-webkit-scrollbar {
   flex-direction: column;
   background: url("waist-portrait-female-africaamerican-student-600nw-2026190900.webp")
     no repeat center center;
-  background-size: contain;
+  background-size: cover;
   position: relative;
   padding: 0;
   background-attachment: fixed;
@@ -57,16 +65,18 @@ body::-webkit-scrollbar {
 }
 
 .login-content img {
-  width: 150px;
+  width: 130px;
   height: auto;
   margin-bottom: 0px;
   margin-top: -20px;
   display: block;
   animation: fadeInUp 1s ease-out;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.45));
 }
 
 .login-content h2 {
-  color: rgb(11, 61, 61);
+  color: var(--white);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
 }
 
 .error-message {
@@ -81,7 +91,7 @@ body::-webkit-scrollbar {
 .login-card {
   background: var(--white);
   border-radius: 16px;
-  box-shadow: 0 5px 25px rgba(3, 32, 78, 0.1);
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.25);
   padding: 20px;
   width: 90%;
   max-width: 300px;
@@ -92,28 +102,32 @@ body::-webkit-scrollbar {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-bottom: 0;
+  padding-bottom: 20px;
+  border-top: 4px solid var(--crimson);
 }
 
-.login-card h3 {
-  text-align: left;
-  font-size: 16px;
-  margin-bottom: -5px;
-  margin-top: 0;
+.login-card label {
+  align-self: flex-start;
+  font-size: 13px;
   font-weight: 600;
-  color: var(--deep-blue-dark);
+  color: var(--navy);
+  margin-top: 6px;
 }
 
 .login-card input {
   width: 250px;
   padding: 8px;
-  margin: 10px 0;
+  margin: 6px 0 10px;
   border-radius: 8px;
-  border: 1px solid var(--deep-blue-light);
+  border: 1px solid var(--sky);
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
 }
 .login-card button {
-  background: var(--gold);
-  color: var(--deep-blue-dark);
+  background: var(--crimson);
+  color: var(--white);
   border: none;
   width: 100%;
   padding: 12px;
@@ -125,9 +139,10 @@ body::-webkit-scrollbar {
     color 0.3s;
 }
 .login-card button:hover {
-  background: var(--deep-blue);
+  background: var(--navy);
   color: var(--gold);
 }
+
 .password-wrapper {
   position: relative;
   width: 100%;
@@ -137,33 +152,34 @@ body::-webkit-scrollbar {
   width: 250px;
   padding: 8px;
   font-size: 14px;
-  border: 1px solid var(--deep-blue-light);
-  margin: 10px 0;
+  border: 1px solid var(--sky);
+  margin: 6px 0 10px;
   border-radius: 8px;
 }
 .eye-icon {
   position: absolute;
-  top: 50%;
+  top: 40%;
   right: 20px;
   transform: translateY(-50%);
   cursor: pointer;
-  color: #333;
+  color: #555;
   font-size: 18px;
 }
 #noAccountLink {
   font-size: 12px;
-  color: #003366;
+  color: var(--sky);
   text-decoration: underline;
 }
 #noAccountLink:hover {
-  color: #0055aa;
+  color: var(--crimson);
 }
 
 .login-footer {
   text-align: center;
   margin-top: 20px;
   font-size: 16px;
-  color: var(--deep-blue-dark);
+  color: var(--white);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
   position: absolute;
   bottom: 20px;
   width: 100%;
@@ -176,7 +192,7 @@ body::-webkit-scrollbar {
   left: 50%;
   transform: translate(-50%, 0);
   background: white;
-  border: 1px solid #003366;
+  border: 1px solid var(--navy);
   border-radius: 8px;
   padding: 24px 32px;
   z-index: 1000;
@@ -186,13 +202,13 @@ body::-webkit-scrollbar {
 
 .contact {
   margin: 0 0 12px 0;
-  color: #003366;
+  color: var(--navy);
   font-weight: bold;
 }
 
 #closeNoAccountModal {
-  background: #003366;
-  color: #fff;
+  background: var(--navy);
+  color: var(--white);
   border: none;
   border-radius: 4px;
   padding: 6px 18px;
@@ -200,9 +216,6 @@ body::-webkit-scrollbar {
 }
 
 /* ===== DASHBOARD ===== */
-#studentContent {
-  display: none;
-}
 
 #content {
   padding: 20px;
