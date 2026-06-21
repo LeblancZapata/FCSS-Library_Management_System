@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>catalog-FCSS Library</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+
+  <body class="dashboard">
+    <header>
+      <div class="logo">
+        <img src="Franky Logo.png" alt="FCSS logo" />
+        <strong>FCSS Library</strong>
+      </div>
+      <nav class="main-menu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="catalog.html">Catalog</a></li>
+          <li><a href="profile.html">Profile</a></li>
+        </ul>
+      </nav>
+      <button id="logoutBtn" type="button">Logout</button>
+    </header>
+
+    <main>
+      <section class="catalog-hero">
+        <div class="catalog-bg"></div>
+        <div class="catalog-content">
+          <span class="catalog-badge">📖 Academic Year 2025 / 2026</span>
+          <h1>The FCSS School <span>Library Catalog</span></h1>
+          <p>
+            Explore thousands of books across every subject — search, reserve,
+            and borrow physical books or read online for free.
+          </p>
+          <div class="catalog-search">
+            <input
+              type="text"
+              placeholder="Search by title, author, ISBN, or subject..."
+              aria-label="Search the catalog"
+            />
+            <button type="button">Search</button>
+          </div>
+        </div>
+      </section>
+
+      <! -- PHYSICAL BOOK CATALOG -- >
+      <section class="section-block" id="catalog">
+        <div class="section-heading">
+          <h2>Physical Book Catalog</h2>
+          <a href="#">Browse all titles→</a>
+        </div>
+        <div class="filter-tabs" role="group" aria-label="Filter by category">
+          <button class="filter-tab active">All</button>
+          <button class="filter-tab">Science</button>
+          <button class="filter-tab">Literature</button>
+          <button class="filter-tab">Mathematics</button>
+          <button class="filter-tab">History</button>
+          <button class="filter-tab">Philosophy</button>
+        </div>
+
+        <div class="book-grid">
+          <article class="book-card">
+            <div class="book-cover cv-navy">📘<span>Physics</span></div>
+            <div class="book-body">
+              <p class="book-genre">Science</p>
+              <h3 class="book-title">Fundamentals of Physics</h3>
+              <p class="book-author">Halliday &amp; Resnick</p>
+              <span class="status-badge status-available">Available</span>
+            </div>
+            <div class="book-actions">
+              <button class="btn-action btn-primary">Borrow</button>
+              <button class="btn-action btn-secondary">Details</button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
