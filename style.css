@@ -574,3 +574,38 @@ section {
 }
 
 /* ===== CATALOG PAGE ===== */
+.catalog-hero {
+  position: relative;
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  overflow: hidden;
+  background: var(--navy);
+  text-align: center;
+}
+
+.catalog-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url("https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1600&q=80");
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+
+.catalog-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14rem;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid rgba(245, 197, 24, 0.35);
+  background: rgba(245, 197, 24, 0.08);
+  padding: 0.4rem 1.1rem;
+  border-radius: 2rem;
+  margin-bottom: 1.2rem;
+}
