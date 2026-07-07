@@ -249,6 +249,12 @@ header {
   z-index: 50;
 }
 
+.welcome-name {
+  font-weight: 600;
+  color: var(--navy);
+  white-space: nowrap;
+}
+
 #logoutBtn {
   background-color: var(--crimson);
   border: none;
@@ -734,6 +740,17 @@ section {
   background: var(--crimson);
   color: var(--white);
   border-color: var(--crimson);
+}
+
+.empty-state {
+  color: #777;
+  font-size: 14px;
+  padding: 16px 4px;
+  text-align: center;
+}
+
+#noResultsMsg {
+  display: none;
 }
 
 /* Book grid */

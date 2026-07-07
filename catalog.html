@@ -9,6 +9,11 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
+    <script src="data.js"></script>
+    <script src="auth.js"></script>
+    <script>
+      var currentSession = requireAuth();
+    </script>
   </head>
 
   <body class="dashboard">
@@ -19,7 +24,7 @@
       </div>
       <nav class="main-menu">
         <ul>
-          <li><a href="index.html">Home</a></li>
+          <li id="navHome"><a href="index.html">Home</a></li>
           <li><a href="catalog.html" class="active">Catalog</a></li>
           <li><a href="profile.html">Profile</a></li>
         </ul>
@@ -31,7 +36,7 @@
       <section class="catalog-hero">
         <div class="catalog-bg"></div>
         <div class="catalog-content">
-          <span class="catalog-badge">📖 Academic Year 2025 / 2026</span>
+          <span class="catalog-badge">📖 Academic Year 2026 / 2027</span>
           <h1>The FCSS School <span>Library Catalog</span></h1>
           <p>
             Explore thousands of books across every subject — search, reserve,
@@ -40,10 +45,11 @@
           <div class="catalog-search">
             <input
               type="text"
-              placeholder="Search by title, author, ISBN, or subject..."
+              id="catalogSearchInput"
+              placeholder="Search by title, author, or subject..."
               aria-label="Search the catalog"
             />
-            <button type="button">Search</button>
+            <button type="button" id="catalogSearchBtn">Search</button>
           </div>
         </div>
       </section>
@@ -54,100 +60,26 @@
           <h2>Physical Book Catalog</h2>
           <a href="#">Browse all titles→</a>
         </div>
-        <div class="filter-tabs" role="group" aria-label="Filter by category">
-          <button class="filter-tab active">All</button>
-          <button class="filter-tab">Science</button>
-          <button class="filter-tab">Literature</button>
-          <button class="filter-tab">Mathematics</button>
-          <button class="filter-tab">History</button>
-          <button class="filter-tab">Philosophy</button>
+        <div
+          class="filter-tabs"
+          role="group"
+          aria-label="Filter by category"
+          id="genreFilterTabs"
+        >
+          <button class="filter-tab active" data-genre="All">All</button>
+          <button class="filter-tab" data-genre="Science">Science</button>
+          <button class="filter-tab" data-genre="Literature">Literature</button>
+          <button class="filter-tab" data-genre="Mathematics">
+            Mathematics
+          </button>
+          <button class="filter-tab" data-genre="History">History</button>
+          <button class="filter-tab" data-genre="Technology">Technology</button>
         </div>
 
-        <div class="book-grid">
-          <article class="book-card">
-            <div class="book-cover cv-navy">📘<span>Physics</span></div>
-            <div class="book-body">
-              <p class="book-genre">Science</p>
-              <h3 class="book-title">Fundamentals of Physics</h3>
-              <p class="book-author">Halliday &amp; Resnick</p>
-              <span class="status-badge status-available">Available</span>
-            </div>
-            <div class="book-actions">
-              <button class="btn-action btn-primary">Borrow</button>
-              <button class="btn-action btn-secondary">Details</button>
-            </div>
-          </article>
-
-          <article class="book-card">
-            <div class="book-cover cv-wine">📕<span>Literature</span></div>
-            <div class="book-body">
-              <p class="book-genre">Literature</p>
-              <h3 class="book-title">Things Fall Apart</h3>
-              <p class="book-author">Chinua Achebe</p>
-              <span class="status-badge status-available">Available</span>
-            </div>
-            <div class="book-actions">
-              <button class="btn-action btn-primary">Borrow</button>
-              <button class="btn-action btn-secondary">Details</button>
-            </div>
-          </article>
-
-          <article class="book-card">
-            <div class="book-cover cv-sage">📗<span>Maths</span></div>
-            <div class="book-body">
-              <p class="book-genre">Mathematics</p>
-              <h3 class="book-title">Introduction to Calculus</h3>
-              <p class="book-author">James Stewart</p>
-              <span class="status-badge status-borrowed">Borrowed</span>
-            </div>
-            <div class="book-actions">
-              <button class="btn-action btn-primary">Borrow</button>
-              <button class="btn-action btn-secondary">Details</button>
-            </div>
-          </article>
-
-          <article class="book-card">
-            <div class="book-cover cv-slate">💻<span>Technology</span></div>
-            <div class="book-body">
-              <p class="book-genre">Technology</p>
-              <h3 class="book-title">Computer Science: An Overview</h3>
-              <p class="book-author">J. Glenn Brookshear</p>
-              <span class="status-badge status-available">Available</span>
-            </div>
-            <div class="book-actions">
-              <button class="btn-action btn-primary">Borrow</button>
-              <button class="btn-action btn-secondary">Details</button>
-            </div>
-          </article>
-
-          <article class="book-card">
-            <div class="book-cover cv-sky">🌍<span>History</span></div>
-            <div class="book-body">
-              <p class="book-genre">History</p>
-              <h3 class="book-title">A History of the Modern World</h3>
-              <p class="book-author">R.R. Palmer</p>
-              <span class="status-badge status-reserved">Reserved</span>
-            </div>
-            <div class="book-actions">
-              <button class="btn-action btn-primary">Waitlist</button>
-              <button class="btn-action btn-secondary">Details</button>
-            </div>
-          </article>
-
-          <article class="book-card">
-            <div class="book-cover cv-crimson">🧬<span>Biology</span></div>
-            <div class="book-body">
-              <p class="book-genre">Science</p>
-              <h3 class="book-title">Campbell Biology</h3>
-              <p class="book-author">Jane B. Reece</p>
-              <span class="status-badge status-available">Available</span>
-            </div>
-            <div class="book-actions">
-              <button class="btn-action btn-primary">Borrow</button>
-              <button class="btn-action btn-secondary">Details</button>
-            </div>
-          </article>
+        <div class="book-grid" id="physicalBookGrid">
+          // rendered by catalog.js
         </div>
+        <p class="empty-state" id="noResultMsg">No books match your search</p>
 
         <div class="panel-grid">
           <div class="info-panel">
@@ -505,5 +437,6 @@
     </footer>
 
     <script src="script.js"></script>
+    <script src="catalog.js"></script>
   </body>
 </html>
