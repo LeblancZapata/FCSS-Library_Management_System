@@ -1217,3 +1217,36 @@ section {
 .borrowed-table tr:hover td {
   background: var(--light-gray);
 }
+.pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 1rem;
+  display: inline-block;
+}
+.pill-ontime {
+  background: #dcfce7;
+  color: #166534;
+}
+.pill-due {
+  background: #fef3c7;
+  color: #92400e;
+}
+.pill-overdue {
+  background: #fee2e2;
+  color: #991b1b;
+}
+@media (max-width: 600px) {
+  .profile-hero {
+    flex-direction: column;
+    text-align: center;
+  }
+  .stat-cards {
+    grid-template-columns: 1fr;
+  }
+  .borrowed-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
