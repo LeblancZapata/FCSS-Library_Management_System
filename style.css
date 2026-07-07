@@ -1123,7 +1123,7 @@ section {
   color: var(--sky-light);
   font-size: 0.92rem;
 }
-.profile-id .matric {
+.profile-id .profile-tag {
   display: inline-block;
   margin-top: 0.5rem;
   background: rgba(245, 197, 24, 0.12);
