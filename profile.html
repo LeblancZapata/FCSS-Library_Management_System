@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>profile-FCSS Library</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+
+  <body class="dashboard">
+    <header>
+      <div class="logo">
+        <img src="Franky Logo.png" alt="FCSS Logo" />
+        <strong>FCSS Library</strong>
+      </div>
+      <nav class="main-menu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="catalog.html">Catalog</a></li>
+          <li><a href="profile.html" class="active">Profile</a></li>
+        </ul>
+      </nav>
+      <button id="logoutBtn" type="button">Logout</button>
+    </header>
+
+    <main>
+      <section class="profile-hero">
+        <img
+          src="Profile image.jpeg"
+          alt="Librarian Picture"
+          class="profile-avatar"
+        />
+        <div class="profile-id">
+            <h1 id="profileName">Tsane Leblanc</h1>
+            <p>Form 5 science · Franky Comprehensive Secondary School</p>
+            <p>leblanctsane3@gmail.com</p>
+            <span class="metric">Matric No. FCSS/2024/0187</span>
+        </div>
+      </section>
+
+      <div class="profile-body">
+        <!--Left Column-->
+        <div class="profile-card">
+            <h2>Personal Information</h2>
+            <div class="info-row"><span>Full Name:</span> <span>Tsane Leblanc</span></div>
+            <div class="info-row"><span>Class:</span> <span>Form 5 Science</span></div>
+            <div class="info-row"><span>Matric Number</span><span>FCSS/2024/0187</span></div>
+            <div class="info-row"><span>Date of Birth:</span> <span>14 March 2008</span></div>
+            <div class="info-row"><span>Phone</span><span>+237 670 12 34 56</span></div>
+            <div class="info-row"><span>Email</span><span>leblanctsane3@gmail.com</span></div>
+        </div>
+
+        <div class="info-row"><span>Member Since</span><span>September 2024</span></div>
+        </div>
+      </div>
+
+      <!--Right Column-->
+      <div>
+        <div class="stat-cards">
+            <div class="stat-card">
+                <span class="num">2</span>
+                <span class="lbl">Books Borrowed</span>
+            </div>
+            <div class="stat-card">
+                <span class="num">11</span>
+                <span class="lbl">Books Returned</span>
+            </div>
+            <div class="stat-card">
+                <span class="num">1</span>
+                <span class="lbl">Overdue</span>
+            </div>
+        </div>
+
+        <div class="profile-card">
+            <h2>Currently Borrowed</h2>
+            <table class="borrowed-table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Borrowed</th>
+                        <th>Due Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Introduction to Calculus</td>
+                        <td>05 Jun 2026</td>
+                        <td>19 Jun 2026</td>
+                        <td><span class="pill pill-overdue">Overdue</span></td>
+                    </tr>
+                    <tr>
+                        <td>Fundamentals of Physics</td>
+                        <td>14 Jun 2026</td>
+                        <td>28 Jun 2026</td>
+                        <td><span class="pill pill-due">Due Soon</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="profile-card">
+            <h2>Borrowing History</h2>
+            <table class="borrow-table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Borrowed</th>
+                        <th>Returned</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Things Fall Apart</td>
+                        <td>02 May 2026</td>
+                        <td>15 May 2026</td>
+                        <td><span class="pill pill-ontime">Returned</span></td>
+                    </tr>
+                    <tr>
+                        <td>Campbell Biology</td>
+                        <td>18 Apr 2026</td>
+                        <td>30 Apr 2026</td>
+                        <td><span class="pill pill-ontime">Returned</span></td>
+                    </tr>
+                    <tr>
+                        <td>A History of the Modern World</td>
+                        <td>02 Mar 2026</td>
+                        <td>18 Mar 2026</td>
+                        <td><span class="pill pill-ontime">Returned</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+      </div>
+    </main>
+  </body>
+</html>
