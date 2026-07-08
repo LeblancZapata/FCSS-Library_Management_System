@@ -55,7 +55,6 @@ function renderPersonalInfo(account) {
     if (account.dob) rows.push(["Date of Birth", formatDate(account.dob)]);
     if (account.phone) rows.push(["Phone", account.phone]);
     if (account.email) rows.push(["Email", account.email]);
-    rows.push(["Member Since", account.memberSince || "—"]);
   } else {
     rows = [
       ["Full Name", account.fullName],
@@ -64,7 +63,6 @@ function renderPersonalInfo(account) {
     ];
     if (account.phone) rows.push(["Phone", account.phone]);
     if (account.email) rows.push(["Email", account.email]);
-    rows.push(["Member Since", account.memberSince || "—"]);
   }
 
   container.innerHTML = rows

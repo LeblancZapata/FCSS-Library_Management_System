@@ -199,10 +199,6 @@ function wireLibrarianForms() {
         dob: "",
         phone: "",
         email: "",
-        memberSince: new Date().toLocaleDateString("en-GB", {
-          month: "long",
-          year: "numeric",
-        }),
       });
       saveAccounts(accounts);
       addStudentForm.reset();
@@ -240,10 +236,6 @@ function wireLibrarianForms() {
         librarianId: "L" + String(number).padStart(3, "0"),
         phone,
         email,
-        memberSince: new Date().toLocaleDateString("en-GB", {
-          month: "long",
-          year: "numeric",
-        }),
       });
       saveAccounts(accounts);
       addLibrarianForm.reset();
