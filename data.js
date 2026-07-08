@@ -1,0 +1,369 @@
+/* ===== FCSS Library — Data Layer ===== */
+
+const DB_KEYS = {
+  accounts: "fcss_accounts",
+  books: "fcss_books",
+  borrows: "fcss_borrows",
+  session: "fcss_session",
+};
+
+/* ----- Username / password generation
+   Student username  = FormCode + Stream + 2-digit class number
+     e.g. Form 3 "B" stream, number 35 -> F3B35
+   Librarian username = "L" + 3-digit librarian number + first name
+    e.g. librarian #1, Elad -> L001Elad
+    Temporary passwords are randomly generated ----*/
+
+const FORM_CODES = {
+  "Form 1": "F1",
+  "Form 2": "F2",
+  "Form 3": "F3",
+  "Form 4": "F4",
+  "Form 5": "F5",
+  "Lower Sixth": "LS",
+  "Upper Sixth": "US",
+};
+
+function generateStudentUsername(formLabel, stream, classNumber) {
+  const formCode =
+    FORM_CODES[formLabel] || formLabel.replace(/\s+/g, "").toUpperCase();
+  const streamCode = stream ? String(stream).toUpperCase() : "";
+  const num = String(classNumber).padStart(2, "0");
+  return `${formCode}${streamCode}${num}`;
+}
+
+function generateLibrarianUsername(librarianNumber, firstName) {
+  const num = String(librarianNumber).padStart(3, "0");
+  const name = firstName.charAt(0).toUpperCase() + firstName.slice(1);
+  return `L${num}${name}`;
+}
+
+function generatePassword(length = 8) {
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
+  let pwd = "";
+  for (let i = 0; i < length; i++) {
+    pwd += chars[Math.floor(Math.random() * chars.length)];
+  }
+  return pwd;
+}
+
+/* Next free librarian number, based on existing accounts (L001, L002, ...) */
+function nextLibrarianNumber() {
+  const librarians = getAccounts().filter((a) => a.role === "librarian");
+  const numbers = librarians.map((a) =>
+    parseInt((a.librarianId || "L000").slice(1), 10),
+  );
+  const max = numbers.length ? Math.max(...numbers) : 0;
+  return max + 1;
+}
+
+/*----- Seed Data of accounts and books -----*/
+
+function seedDatabase() {
+  if (!localStorage.getItem(DB_KEYS.accounts)) {
+    const accounts = [
+      {
+        username: generateStudentUsername("Form 5", "A", 12),
+        password: "Student@123",
+        role: "student",
+        fullName: "Tsane Leblanc",
+        classLabel: "Form 5 A (Science)",
+        dob: "2008-03-14",
+        phone: "+237 670 12 34 56",
+        email: "leblanctsane3@gmail.com",
+      },
+      {
+        username: generateStudentUsername("Form 3", "B", 35),
+        password: "Student@123",
+        role: "student",
+        fullName: "Ngu Patricia",
+        classLabel: "Form 3 B",
+        dob: "2010-08-02",
+        phone: "+237 675 44 21 09",
+        email: "ngupatricia35@gmail.com",
+      },
+      {
+        username: generateLibrarianUsername(1, "Elad"),
+        password: "Librarian@123",
+        role: "librarian",
+        fullName: "Elad Terence",
+        librarianId: "L001",
+        phone: "+237 696 232 685",
+        email: "elterry@gmail.com",
+      },
+    ];
+    saveAccounts(accounts);
+  }
+
+  if (!localStorage.getItem(DB_KEYS.books)) {
+    const books = [
+      {
+        id: "b1",
+        title: "Fundamentals of Physics",
+        author: "Halliday & Resnick",
+        genre: "Science",
+        cover: "📘",
+        coverClass: "cv-navy",
+        totalCopies: 3,
+        availableCopies: 2,
+      },
+      {
+        id: "b2",
+        title: "Things Fall Apart",
+        author: "Chinua Achebe",
+        genre: "Literature",
+        cover: "📕",
+        coverClass: "cv-wine",
+        totalCopies: 4,
+        availableCopies: 4,
+      },
+      {
+        id: "b3",
+        title: "Introduction to Calculus",
+        author: "James Stewart",
+        genre: "Mathematics",
+        cover: "📗",
+        coverClass: "cv-sage",
+        totalCopies: 2,
+        availableCopies: 0,
+      },
+      {
+        id: "b4",
+        title: "Computer Science: An Overview",
+        author: "J. Glenn Brookshear",
+        genre: "Technology",
+        cover: "💻",
+        coverClass: "cv-slate",
+        totalCopies: 3,
+        availableCopies: 3,
+      },
+      {
+        id: "b5",
+        title: "A History of the Modern World",
+        author: "R.R. Palmer",
+        genre: "History",
+        cover: "🌍",
+        coverClass: "cv-sky",
+        totalCopies: 2,
+        availableCopies: 1,
+      },
+      {
+        id: "b6",
+        title: "Campbell Biology",
+        author: "Jane B. Reece",
+        genre: "Science",
+        cover: "🧬",
+        coverClass: "cv-crimson",
+        totalCopies: 3,
+        availableCopies: 3,
+      },
+    ];
+    saveBooks(books);
+  }
+
+  if (!localStorage.getItem(DB_KEYS.borrows)) {
+    const today = new Date();
+    const shift = (n) => {
+      const d = new Date(today);
+      d.setDate(d.getDate() + n);
+      return d.toISOString().slice(0, 10);
+    };
+    const leblancUsername = generateStudentUsername("Form 5", "A", 12);
+    const patriciaUsername = generateStudentUsername("Form 3", "B", 35);
+
+    const borrows = [
+      {
+        id: "br1",
+        bookId: "b3",
+        username: leblancUsername,
+        borrowDate: shift(-20),
+        dueDate: shift(-6),
+        returnDate: null,
+        status: "active",
+      },
+      {
+        id: "br2",
+        bookId: "b1",
+        username: leblancUsername,
+        borrowDate: shift(-10),
+        dueDate: shift(4),
+        returnDate: null,
+        status: "active",
+      },
+      {
+        id: "br3",
+        bookId: "b2",
+        username: leblancUsername,
+        borrowDate: shift(-50),
+        dueDate: shift(-36),
+        returnDate: shift(-38),
+        status: "returned",
+      },
+      {
+        id: "br4",
+        bookId: "b6",
+        username: leblancUsername,
+        borrowDate: shift(-70),
+        dueDate: shift(-56),
+        returnDate: shift(-58),
+        status: "returned",
+      },
+      {
+        id: "br5",
+        bookId: "b5",
+        username: leblancUsername,
+        borrowDate: shift(-95),
+        dueDate: shift(-81),
+        returnDate: shift(-79),
+        status: "returned",
+      },
+      {
+        id: "br6",
+        bookId: "b3",
+        username: patriciaUsername,
+        borrowDate: shift(-15),
+        dueDate: shift(-1),
+        returnDate: null,
+        status: "active",
+      },
+      {
+        id: "br7",
+        bookId: "b5",
+        username: patriciaUsername,
+        borrowDate: shift(-8),
+        dueDate: shift(6),
+        returnDate: null,
+        status: "active",
+      },
+      {
+        id: "br8",
+        bookId: "b4",
+        username: patriciaUsername,
+        borrowDate: shift(-30),
+        dueDate: shift(-16),
+        returnDate: shift(-18),
+        status: "returned",
+      },
+    ];
+    saveBorrows(borrows);
+  }
+}
+
+/*----- Read/write helpers for each "table" -----*/
+function getAccounts() {
+  return JSON.parse(localStorage.getItem(DB_KEYS.accounts) || "[]");
+}
+function saveAccounts(accounts) {
+  localStorage.setItem(DB_KEYS.accounts, JSON.stringify(accounts));
+}
+function findAccount(username) {
+  return getAccounts().find(
+    (a) => a.username.toLowerCase() === String(username).toLowerCase(),
+  );
+}
+function getBooks() {
+  return JSON.parse(localStorage.getItem(DB_KEYS.books) || "[]");
+}
+function saveBooks(books) {
+  localStorage.setItem(DB_KEYS.books, JSON.stringify(books));
+}
+function findBook(id) {
+  return getBooks().find((b) => b.id === id);
+}
+function getBorrows() {
+  return JSON.parse(localStorage.getItem(DB_KEYS.borrows) || "[]");
+}
+function saveBorrows(borrows) {
+  localStorage.setItem(DB_KEYS.borrows, JSON.stringify(borrows));
+}
+
+/*----- Live status of a borrow record ----- */
+function borrowStatus(borrow) {
+  if (borrow.status === "returned") return "returned";
+  const due = new Date(borrow.dueDate);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  return due < today ? "overdue" : "active";
+}
+
+function formatDate(isoString) {
+  const d = new Date(isoString);
+  return d.toLocaleDateString("en-GB", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  });
+}
+
+/* ----- Borrowing / returning — the core library actions ----- */
+
+const MAX_BOOKS_PER_STUDENT = 3;
+const LOAN_PERIOD_DAYS = 14;
+
+function activeBorrowsFor(username) {
+  return getBorrows().filter(
+    (b) => b.username === username && b.status === "active",
+  );
+}
+
+function borrowBook(username, bookId) {
+  const books = getBooks();
+  const book = books.find((b) => b.id === bookId);
+  if (!book) return { ok: false, reason: "Book not found." };
+  if (book.availableCopies <= 0)
+    return { ok: false, reason: "No copies available right now." };
+
+  const alreadyHas = getBorrows().some(
+    (b) =>
+      b.username === username && b.bookId === bookId && b.status === "active",
+  );
+  if (alreadyHas)
+    return { ok: false, reason: "You already have this book borrowed." };
+
+  if (activeBorrowsFor(username).length >= MAX_BOOKS_PER_STUDENT) {
+    return {
+      ok: false,
+      reason: `You already have ${MAX_BOOKS_PER_STUDENT} books borrowed. Return one first.`,
+    };
+  }
+  book.availableCopies -= 1;
+  saveBooks(books);
+
+  const today = new Date();
+  const due = new Date(today);
+  due.setDate(due.getDate() + LOAN_PERIOD_DAYS);
+
+  const borrows = getBorrows();
+  borrows.push({
+    id: "br" + Date.now(),
+    bookId,
+    username,
+    borrowDate: today.toISOString().slice(0, 10),
+    dueDate: due.toISOString().slice(0, 10),
+    returnDate: null,
+    status: "active",
+  });
+  saveBorrows(borrows);
+  return { ok: true };
+}
+
+function returnBook(borrowId) {
+  const borrows = getBorrows();
+  const record = borrows.find((b) => b.id === borrowId);
+  if (!record || record.status === "returned")
+    return { ok: false, reason: "Borrow record not found." };
+
+  record.status = "returned";
+  record.returnDate = new Date().toISOString().slice(0, 10);
+  saveBorrows(borrows);
+
+  const books = getBooks();
+  const book = books.find((b) => b.id === record.bookId);
+  if (book) {
+    book.availableCopies = Math.min(book.totalCopies, book.availableCopies + 1);
+    saveBooks(books);
+  }
+  return { ok: true };
+}
+
+seedDatabase();
