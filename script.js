@@ -1,9 +1,23 @@
+/*===== FCSS Library — Shared UI behaviors for Students and Librarians ===== */
+
+/*---- send librarians to their own dashboard when they click "Home"----- */
+const navHomeItem = document.getElementById("navHome");
+if (navHomeItem && typeof getSession === "function") {
+  const s = getSession();
+  if (s && s.role === "librarian") {
+    const link = navHomeItem.querySelector("a");
+    if (link) {
+      link.setAttribute("href", "librarian.html");
+      link.textContent = "Dashboard";
+    }
+  }
+}
+
 /*-----Logout----- */
 const logoutBtn = document.getElementById("logoutBtn");
 if (logoutBtn) {
   logoutBtn.addEventListener("click", () => {
-    localStorage.removeItem("fcssUser");
-    window.location.href = "login.html";
+    logout(); //from auth.js
   });
 }
 
@@ -38,6 +52,14 @@ if (noAccountLink && noAccountModal && closeModalBtn) {
 const loginForm = document.getElementById("login-form");
 const errorMessage = document.getElementById("errorMessage");
 if (loginForm && passwordInput) {
+  //If someone is already signed in and lands on the login page, send them straight to their dashboard instead of showing the form again.
+  const existingSession =
+    typeof getSession === "function" ? getSession() : null;
+  if (existingSession) {
+    window.location.href =
+      existingSession.role === "librarian" ? "librarian.html" : "index.html";
+  }
+
   loginForm.addEventListener("submit", (e) => {
     e.preventDefault();
     const username = document.getElementById("username").value.trim();
@@ -50,11 +72,17 @@ if (loginForm && passwordInput) {
       }
       return;
     }
+    const result = login(username, password); // from auth.js
+    if (!result.ok) {
+      if (errorMessage) {
+        errorMessage.textContent = result.reason;
+        errorMessage.style.display = "block";
+      }
+      return;
+    }
 
-    // Demo "session" — stores who's logged in so other pages can greet them.
-    // This is NOT secure; swap in real authentication when you have a backend.
-    localStorage.setItem("fcssUser", username);
-    window.location.href = "index.html";
+    window.location.href =
+      result.session.role === "librarian" ? "librarian.html" : "index.html";
   });
 }
 /* ----- Header "Hi, <name>" greeting ----- */
@@ -81,12 +109,3 @@ document.querySelectorAll('a[href^="#"]').forEach((a) => {
     }
   });
 });
-
-/*----- PROFILE PAGE — Greet the logged-in user -----*/
-const profileNameEl = document.getElementById("profileName");
-if (profileNameEl) {
-  const storedUser = localStorage.getItem("fcssUser");
-  if (storedUser) {
-    profileNameEl.textContent = storedUser;
-  }
-}

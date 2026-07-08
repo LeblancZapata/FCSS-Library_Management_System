@@ -195,7 +195,6 @@ function wireLibrarianForms() {
         role: "student",
         fullName,
         classLabel: stream ? `${formLabel} ${stream.toUpperCase()}` : formLabel,
-        matric: "",
         dob: "",
         phone: "",
         email: "",

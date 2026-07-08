@@ -41,7 +41,7 @@ body::-webkit-scrollbar {
   align-items: center;
   flex-direction: column;
   background: url("waist-portrait-female-africaamerican-student-600nw-2026190900.webp")
-    no repeat center center;
+    no-repeat center center;
   background-size: cover;
   position: relative;
   padding: 0;
