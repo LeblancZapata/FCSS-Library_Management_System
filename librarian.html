@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Librarian-FCSS Library</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <script src="data.js"></script>
+    <script src="auth.js"></script>
+    <script>
+      // Only librarians ever reach this page. A student session here gets sent straight back to the student home.
+      var currentSession = requireRole("librarian", "index.html");
+    </script>
+  </head>
+
+  <body class="dashboard" id="dashboard">
+    <header>
+      <div class="logo">
+        <img src="Franky Logo.png" alt="FCSS Logo" />
+        <strong>FCSS Library</strong>
+      </div>
+      <nav class="main-menu">
+        <ul>
+          <li><a href="librarian.html" class="active">Dashboard</a></li>
+          <li><a href="catalog.html">Catalog</a></li>
+          <li><a href="profile.html">Profile</a></li>
+        </ul>
+      </nav>
+      <span id="welcomeName" class="welcome-name"></span>
+      <button id="logoutBtn" type="button">Logout</button>
+    </header>
+
+    <main>
+      <div id="librarianContent">
+        <div class="hero">
+          <h1>Librarian Dashboard</h1>
+          <h2>Overview &amp; Management — FCSS Library</h2>
+        </div>
+
+        <div
+          class="lib-tabs filter-tabs"
+          role="group"
+          aria-label="Dashboard sections"
+        >
+          <button class="filter-tab active" data-tab="overview">
+            Overview
+          </button>
+          <button class="filter-tab" data-tab="catalog">Manage Catalog</button>
+          <button class="filter-tab" data-tab="borrows">Manage Borrows</button>
+          <button class="filter-tab" data-tab="accounts">
+            Manage Accounts
+          </button>
+        </div>
+
+        <!-- Overview -->
+        <section id="tab-overview" class="lib-tab-panel">
+          <div class="stat-cards" id="overviewStats"></div>
+          <div class="profile-card">
+            <h2>Recent Activity</h2>
+            <table class="borrowed-table" id="recentActivityTable">
+              <thead>
+                <tr>
+                  <th>Book</th>
+                  <th>Student</th>
+                  <th>Borrowed</th>
+                  <th>Due</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Manage Catalog -->
+        <section id="tab-catalog" class="lib-tab-panel">
+          <div class="profile-card">
+            <h2>Add a Book</h2>
+            <form id="addBookForm" class="lib-form">
+              <input
+                type="text"
+                id="newBookTitle"
+                placeholder="Title"
+                required
+              />
+              <input
+                type="text"
+                id="newBookAuthor"
+                placeholder="Author"
+                required
+              />
+              <input
+                type="text"
+                id="newBookGenre"
+                placeholder="Genre"
+                required
+              />
+              <input
+                type="number"
+                id="newBookCopies"
+                placeholder="Copies"
+                min="1"
+                value="1"
+                required
+              />
+              <button type="submit" class="btn-action btn-primary">
+                Add Book
+              </button>
+            </form>
+          </div>
+          <div class="profile-card">
+            <h2>Catalog</h2>
+            <table class="borrowed-table" id="manageCatalogTable">
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Author</th>
+                  <th>Genre</th>
+                  <th>Copies (avail/total)</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Manage Borrows -->
+        <section id="tab-borrows" class="lib-tab-panel">
+          <div class="profile-card">
+            <h2>Active Borrows</h2>
+            <table class="borrowed-table" id="manageBorrowsTable">
+              <thead>
+                <tr>
+                  <th>Book</th>
+                  <th>Student</th>
+                  <th>Borrowed</th>
+                  <th>Due</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Manage Account -->
+        <section id="tab-accounts" class="lib-tab-panel">
+          <div class="profile-card">
+            <h2>Create Student Account</h2>
+            <form id="addStudentForm" class="lib-form">
+              <input
+                type="text"
+                id="newStudentName"
+                placeholder="Full name"
+                required
+              />
+              <select id="newStudentForm" title="Class Form" required>
+                <option value="">Class (Form)</option>
+                <option>Form 1</option>
+                <option>Form 2</option>
+                <option>Form 3</option>
+                <option>Form 4</option>
+                <option>Form 5</option>
+                <option>Lower Sixth</option>
+                <option>Upper Sixth</option>
+              </select>
+              <input
+                type="text"
+                id="newStudentStream"
+                placeholder="Stream (A/B)"
+                maxlength="1"
+              />
+              <input
+                type="number"
+                id="newStudentNumber"
+                placeholder="Class number"
+                min="1"
+                required
+              />
+              <button type="submit" class="btn-action btn-primary">
+                Create Account
+              </button>
+            </form>
+          </div>
+          <div class="profile-card">
+            <h2>Create Librarian Account</h2>
+            <form id="addLibrarianForm" class="lib-form">
+              <input
+                type="text"
+                id="newLibName"
+                placeholder="First name"
+                required
+              />
+              <input
+                type="email"
+                id="newLibEmail"
+                placeholder="Email"
+                required
+              />
+              <input
+                type="text"
+                id="newLibPhone"
+                placeholder="Phone"
+                required
+              />
+              <button type="submit" class="btn-action btn-primary">
+                Create Account
+              </button>
+            </form>
+          </div>
+          <div class="profile-card">
+            <h2>All Accounts</h2>
+            <table class="borrowed-table" id="accountsTable">
+              <thead>
+                <tr>
+                  <th>Username</th>
+                  <th>Full Name</th>
+                  <th>Role</th>
+                  <th>Contact</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-column">
+          <img src="Franky Logo.png" alt="FCSS logo" class="footer-logo" />
+          <h3>College</h3>
+          <p>
+            We prepare graduates to readily embrace the challenge of playing a
+            vital role in shaping their world not only as key players in
+            Africa's progress, but also as global players.
+          </p>
+        </div>
+        <div class="footer-column">
+          <h3>Information</h3>
+          <ul class="contact-info">
+            <li><span>📍</span>Obili, Yaounde, Cameroon</li>
+            <li><span>📞</span>(+237) 696 23 26 85</li>
+            <li><span>📧</span>library@fcss.edu.cm</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 FCSS Library Management System. All rights reserved.
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="librarian.js"></script>
+  </body>
+</html>

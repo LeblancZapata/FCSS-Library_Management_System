@@ -57,6 +57,16 @@ if (loginForm && passwordInput) {
     window.location.href = "index.html";
   });
 }
+/* ----- Header "Hi, <name>" greeting ----- */
+function renderWelcomeName() {
+  if (typeof currentSession === "undefined" || !currentSession) return;
+  const welcomeEl = document.getElementById("welcomeName");
+  const account = findAccount(currentSession.username);
+  if (welcomeEl && account) {
+    welcomeEl.textContent = `Hi, ${account.fullName.split(" ")[0]}`;
+  }
+}
+renderWelcomeName();
 
 /* -----CATALOG PAGE — Filter tab switching-----*/
 document.querySelectorAll('a[href^="#"]').forEach((a) => {

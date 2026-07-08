@@ -221,7 +221,7 @@ body::-webkit-scrollbar {
   cursor: pointer;
 }
 
-/* ===== DASHBOARD ===== */
+/* ===== STUDENT DASHBOARD ===== */
 
 #content {
   padding: 20px;
@@ -415,7 +415,7 @@ nav a {
   padding-bottom: 8px;
 }
 
-/* Librarian */
+/* Librarian Info */
 .librarian {
   width: 25%;
   background-color: var(--white);
@@ -583,6 +583,11 @@ nav a {
 }
 section {
   transition: opacity 0.3s ease;
+}
+
+/* ===== LIBRARIAN PAGE ===== */
+.lib-tab-panel {
+  display: none;
 }
 
 /* ===== CATALOG PAGE ===== */
