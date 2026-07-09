@@ -47,17 +47,21 @@ function renderCatalog() {
         actionsHtml = `<a href="index.html" class="btn-action btn-secondary">Manage in Dashboard</a>`;
       }
       return `
-        <article class="book-card">
-          <div class="book-cover ${book.coverClass}">${book.cover}<span>${book.genre}</span></div>
-          <div class="book-body">
-            <p class="book-genre">${book.genre}</p>
-            <h3 class="book-title">${book.title}</h3>
-            <p class="book-author">${book.author}</p>
-            <span class="status-badge ${badgeClass}">${badgeLabel}</span>
-            <p class="copies-note">${book.availableCopies} of ${book.totalCopies} copies available</p>
-          </div>
-          <div class="book-actions">${actionsHtml}</div>
-        </article>`;
+      <article class="book-card">
+        <span class="punch-hole" aria-hidden="true"></span>
+        <div class="book-cover ${book.coverClass}">
+          ${book.cover}
+          <span class="spine-label">${book.callNumber || "—"}</span>
+        </div>
+        <div class="book-body">
+          <p class="book-genre">${book.genre} <span class="call-number">${book.callNumber || ""}</span></p>
+          <h3 class="book-title">${book.title}</h3>
+          <p class="book-author">${book.author}</p>
+          <span class="status-stamp status-stamp-${status}">${badgeLabel}</span>
+          <p class="copies-note">${book.availableCopies} of ${book.totalCopies} copies available</p>
+        </div>
+        <div class="book-actions">${actionsHtml}</div>
+      </article>`;
     })
     .join("");
 

@@ -14,18 +14,43 @@
         <h2>Log in to Library</h2>
         <div class="login-card">
           <form id="login-form" method="post">
-            <label for="username">Username</label>
+            <label for="username">Username:</label>
             <input
               type="text"
               id="username"
               placeholder="Enter your username"
               required
             />
-            <label for="password">Password</label>
+            <label for="password">Password:</label>
             <div class="password-wrapper">
-              <input type="password" id="password" required />
-              <span id="togglePassword" class="eye-icon">
-                <i class="fa-solid fa-eye"></i>
+              <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+              />
+              <span
+                id="togglePassword"
+                class="eye-icon"
+                role="button"
+                tabindex="0"
+                aria-label="Show password"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"
+                  ></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
               </span>
             </div>
             <div id="errorMessage" class="error-message"></div>

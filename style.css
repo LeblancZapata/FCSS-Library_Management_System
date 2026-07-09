@@ -164,6 +164,15 @@ body::-webkit-scrollbar {
   cursor: pointer;
   color: #555;
   font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.eye-icon svg {
+  width: 18px;
+  height: 18px;
+  display: block;
 }
 #noAccountLink {
   font-size: 12px;
@@ -234,7 +243,7 @@ body::-webkit-scrollbar {
 /* Header */
 header {
   background: var(--white);
-  padding: 6px 20px;
+  padding: 10px 20px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -254,7 +263,7 @@ header {
 #logoutBtn {
   background-color: var(--crimson);
   border: none;
-  padding: 8px 16px;
+  padding: 10px 16px;
   color: var(--white);
   border-radius: 8px;
   font-weight: bold;
@@ -279,7 +288,7 @@ header {
   text-decoration: none;
   color: var(--sky-light);
   font-weight: 600;
-  padding: 8px 15px;
+  padding: 10px 15px;
   transition:
     background 0.3s,
     coloe 0.3s;
@@ -295,12 +304,12 @@ header {
 .logo {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin: 0;
+  gap: 16px;
+  margin-left: 30px;
 }
 
 .logo img {
-  height: 38px;
+  height: 60px;
   width: auto;
 }
 
@@ -313,12 +322,12 @@ nav a {
 
 .hero {
   text-align: center;
-  min-height: 65vh;
+  min-height: 35vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 40px 20px;
+  padding: 90px 20px;
   background: url("https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1350&q=80")
     no-repeat center center;
   background-size: cover;
