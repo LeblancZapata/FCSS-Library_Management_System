@@ -133,6 +133,28 @@
         <!-- Manage Borrows -->
         <section id="tab-borrows" class="lib-tab-panel">
           <div class="profile-card">
+            <h2>Pending Pickup</h2>
+            <p class="panel-note">
+              These students reserved a book online but haven't collected it
+              yet. Confirm the pickup once they physically take the book —
+              that's when the 14-day loan period starts. Reservations expire and
+              release automatically after 48 hours if not collected, or you can
+              cancel one immediately below.
+            </p>
+            <table class="borrowed-table" id="managePickupsTable">
+              <thead>
+                <tr>
+                  <th>Book</th>
+                  <th>Student</th>
+                  <th>Reserved On</th>
+                  <th>Collect By</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="profile-card">
             <h2>Active Borrows</h2>
             <table class="borrowed-table" id="manageBorrowsTable">
               <thead>

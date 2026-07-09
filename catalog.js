@@ -1,7 +1,6 @@
 /* ===== FCSS Library — catalog.html page logic
    Renders the physical book catalog from the shared data layer
-   and implements live search, genre filtering, and borrowing.
-===== */
+   and implements live search, genre filtering, and borrowing. ===== */
 
 let activeGenre = "All";
 let searchTerm = "";
@@ -63,16 +62,19 @@ function renderCatalog() {
     .join("");
 
   if (isStudent) {
-    grid.querySelectorAll("[data-borrow]").forEach((btn) => {
+    grid.querySelectorAll("[data-reserve]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const result = borrowBook(
+        const result = reserveBook(
           currentSession.username,
-          btn.getAttribute("data-borrow"),
+          btn.getAttribute("data-reserve"),
         );
         if (!result.ok) {
           alert(result.reason);
           return;
         }
+        alert(
+          "Reserved. Head to the library to pick it up — the librarian will check you out when you arrive.",
+        );
         renderCatalog();
       });
     });
