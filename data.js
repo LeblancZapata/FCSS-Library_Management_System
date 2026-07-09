@@ -353,14 +353,17 @@ function reservationDeadline(borrow) {
 
 const MAX_BOOKS_PER_STUDENT = 3;
 const LOAN_PERIOD_DAYS = 14;
+const RESERVATION_HOLD_HOURS = 48;
 
-function activeBorrowsFor(username) {
+function heldBorrowsFor(username) {
   return getBorrows().filter(
-    (b) => b.username === username && b.status === "active",
+    (b) =>
+      b.username === username &&
+      (b.status === "active" || b.status === "reserved"),
   );
 }
 
-function borrowBook(username, bookId) {
+function reserveBook(username, bookId) {
   const books = getBooks();
   const book = books.find((b) => b.id === bookId);
   if (!book) return { ok: false, reason: "Book not found." };
@@ -369,43 +372,118 @@ function borrowBook(username, bookId) {
 
   const alreadyHas = getBorrows().some(
     (b) =>
-      b.username === username && b.bookId === bookId && b.status === "active",
+      b.username === username &&
+      b.bookId === bookId &&
+      (b.status === "active" || b.status === "reserved"),
   );
   if (alreadyHas)
-    return { ok: false, reason: "You already have this book borrowed." };
-
-  if (activeBorrowsFor(username).length >= MAX_BOOKS_PER_STUDENT) {
     return {
       ok: false,
-      reason: `You already have ${MAX_BOOKS_PER_STUDENT} books borrowed. Return one first.`,
+      reason: "You already have this book, or a pending reservation for it.",
+    };
+
+  if (heldBorrowsFor(username).length >= MAX_BOOKS_PER_STUDENT) {
+    return {
+      ok: false,
+      reason: `You already have ${MAX_BOOKS_PER_STUDENT} books borrowed or reserved. Return one first.`,
     };
   }
+
+  // Set the copy aside immediately, so someone else can't reserve
   book.availableCopies -= 1;
   saveBooks(books);
-
-  const today = new Date();
-  const due = new Date(today);
-  due.setDate(due.getDate() + LOAN_PERIOD_DAYS);
 
   const borrows = getBorrows();
   borrows.push({
     id: "br" + Date.now(),
     bookId,
     username,
-    borrowDate: today.toISOString().slice(0, 10),
-    dueDate: due.toISOString().slice(0, 10),
+    // Full timestamp so the 48-hour pickup window in expireStaleReservations() can be measured precisely
+    reserveDate: new Date().toISOString(),
+    borrowDate: null,
+    dueDate: null,
     returnDate: null,
-    status: "active",
+    status: "reserved",
   });
   saveBorrows(borrows);
   return { ok: true };
 }
 
+/* Librarian action: the student has physically arrived and taken
+   the book. Starts the real 14-day loan period from today. */
+function confirmPickup(borrowId) {
+  const borrows = getBorrows();
+  const record = borrows.find((b) => b.id === borrowId);
+  if (!record || record.status !== "reserved") {
+    return { ok: false, reason: "Reservation not found." };
+  }
+
+  const today = new Date();
+  const due = new Date(today);
+  due.setDate(due.getDate() + LOAN_PERIOD_DAYS);
+
+  record.status = "active";
+  record.borrowDate = today.toISOString().slice(0, 10);
+  record.dueDate = due.toISOString().slice(0, 10);
+  saveBorrows(borrows);
+  return { ok: true };
+}
+
+/* Librarian (or student) action: cancel a reservation that was
+   never picked up. Since the book never actually left the library,
+   this removes the record entirely rather than marking it "returned"
+   — nothing was borrowed, so there's nothing to return. */
+function cancelReservation(borrowId) {
+  const borrows = getBorrows();
+  const record = borrows.find((b) => b.id === borrowId);
+  if (!record || record.status !== "reserved") {
+    return { ok: false, reason: "Reservation not found." };
+  }
+
+  saveBorrows(borrows.filter((b) => b.id !== borrowId));
+
+  const books = getBooks();
+  const book = books.find((b) => b.id === record.bookId);
+  if (book) {
+    book.availableCopies = Math.min(book.totalCopies, book.availableCopies + 1);
+    saveBooks(books);
+  }
+  return { ok: true };
+}
+
+/* Automatic version of cancelReservation() — there's no real server to run this on a
+   timer, so it just runs whenever any page loads (see call below). */
+function expireStaleReservations() {
+  const borrows = getBorrows();
+  const cutoff = Date.now() - RESERVATION_HOLD_HOURS * 60 * 60 * 1000;
+
+  const expired = borrows.filter(
+    (b) =>
+      b.status === "reserved" && new Date(b.reserveDate).getTime() < cutoff,
+  );
+  if (expired.length === 0) return;
+
+  const books = getBooks();
+  expired.forEach((record) => {
+    const book = books.find((b) => b.id === record.bookId);
+    if (book)
+      book.availableCopies = Math.min(
+        book.totalCopies,
+        book.availableCopies + 1,
+      );
+  });
+  saveBooks(books);
+
+  const expiredIds = new Set(expired.map((b) => b.id));
+  saveBorrows(borrows.filter((b) => !expiredIds.has(b.id)));
+}
+
 function returnBook(borrowId) {
   const borrows = getBorrows();
   const record = borrows.find((b) => b.id === borrowId);
-  if (!record || record.status === "returned")
-    return { ok: false, reason: "Borrow record not found." };
+  if (!record || record.status !== "active") {
+    return { ok: false, reason: "This book isn't currently on loan." };
+  }
 
   record.status = "returned";
   record.returnDate = new Date().toISOString().slice(0, 10);
@@ -421,3 +499,4 @@ function returnBook(borrowId) {
 }
 
 seedDatabase();
+expireStaleReservations();
