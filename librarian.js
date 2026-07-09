@@ -107,15 +107,15 @@ function renderManageCatalog() {
   body.innerHTML = books
     .map((b) => {
       const status = bookStatus(b);
-      const badgeClass =
-        status === "available" ? "status-available" : "status-borrowed";
+      const badgeLabel = status === "available" ? "Available" : "Borrowed";
       return `
         <tr>
           <td>${b.title}</td>
           <td>${b.author}</td>
           <td>${b.genre}</td>
+          <td>${b.shelfNumber || "—"}</td>
           <td>${b.availableCopies}/${b.totalCopies}</td>
-          <td><span class="status-badge ${badgeClass}">${status}</span></td>
+          <td><span class="status-stamp status-stamp-${status}">${badgeLabel}</span></td>
           <td><button type="button" class="btn-action btn-secondary" data-delete-book="${b.id}">Delete</button></td>
         </tr>`;
     })
@@ -160,6 +160,7 @@ function wireLibrarianForms() {
         genre,
         cover: "📖",
         coverClass: "cv-navy",
+        shelfNumber: generateShelfNumber(genre, author, title),
         totalCopies: copies,
         availableCopies: copies,
       });

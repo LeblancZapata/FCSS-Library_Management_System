@@ -33,8 +33,6 @@ function renderCatalog() {
   grid.innerHTML = books
     .map((book) => {
       const status = bookStatus(book);
-      const badgeClass =
-        status === "available" ? "status-available" : "status-borrowed";
       const badgeLabel = status === "available" ? "Available" : "Borrowed";
 
       let actionsHtml = "";
@@ -51,10 +49,10 @@ function renderCatalog() {
         <span class="punch-hole" aria-hidden="true"></span>
         <div class="book-cover ${book.coverClass}">
           ${book.cover}
-          <span class="spine-label">${book.callNumber || "—"}</span>
+          <span class="spine-label">${book.shelfNumber || "—"}</span>
         </div>
         <div class="book-body">
-          <p class="book-genre">${book.genre} <span class="call-number">${book.callNumber || ""}</span></p>
+          <p class="book-genre">${book.genre} <span class="shelf-number">${book.shelfNumber || ""}</span></p>
           <h3 class="book-title">${book.title}</h3>
           <p class="book-author">${book.author}</p>
           <span class="status-stamp status-stamp-${status}">${badgeLabel}</span>

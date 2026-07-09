@@ -57,6 +57,51 @@ function nextLibrarianNumber() {
   return max + 1;
 }
 
+// These two give each book a label number, like a real library shelf number.
+// We use them to make up a call number for every book automatically.
+const DEWEY_RANGES = {
+  Science: "500",
+  Mathematics: "510",
+  Technology: "004",
+  Literature: "820",
+  History: "909",
+};
+
+const DEWEY_SUBJECT_KEYWORDS = [
+  { code: "530", keywords: ["physics"] },
+  { code: "540", keywords: ["chemistry"] },
+  { code: "570", keywords: ["biology", "botany", "zoology"] },
+  { code: "515", keywords: ["calculus"] },
+  { code: "511", keywords: ["discrete math", "discrete mathematics"] },
+  { code: "005", keywords: ["algorithm", "programming", "software"] },
+  { code: "004", keywords: ["computer"] },
+  { code: "909", keywords: ["history", "world war"] },
+];
+
+function generateShelfNumber(genre, author, title) {
+  const titleLower = (title || "").toLowerCase();
+  const subject = DEWEY_SUBJECT_KEYWORDS.find((s) =>
+    s.keywords.some((k) => titleLower.includes(k)),
+  );
+  const base = subject ? subject.code : DEWEY_RANGES[genre] || "000";
+
+  // Get the author's surname (last name).
+  const firstAuthor = (author || "").split(/[,&]/)[0].trim();
+  const nameParts = firstAuthor.split(/\s+/).filter(Boolean);
+  const surname = nameParts.length ? nameParts[nameParts.length - 1] : "";
+
+  // Remove accents so names like "Bâ" still work.
+  const initials =
+    surname
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^A-Za-z]/g, "")
+      .slice(0, 3)
+      .toUpperCase() || "XXX";
+
+  return `${base} ${initials}`;
+}
+
 /*----- Seed Data of accounts and books -----*/
 
 function seedDatabase() {
@@ -104,6 +149,7 @@ function seedDatabase() {
         genre: "Science",
         cover: "📘",
         coverClass: "cv-navy",
+        shelfNumber: "530 HAL",
         totalCopies: 3,
         availableCopies: 2,
       },
@@ -114,6 +160,7 @@ function seedDatabase() {
         genre: "Literature",
         cover: "📕",
         coverClass: "cv-wine",
+        shelfNumber: "820 ACH",
         totalCopies: 4,
         availableCopies: 4,
       },
@@ -124,6 +171,7 @@ function seedDatabase() {
         genre: "Mathematics",
         cover: "📗",
         coverClass: "cv-sage",
+        shelfNumber: "515 STE",
         totalCopies: 2,
         availableCopies: 0,
       },
@@ -134,6 +182,7 @@ function seedDatabase() {
         genre: "Technology",
         cover: "💻",
         coverClass: "cv-slate",
+        shelfNumber: "004 BRO",
         totalCopies: 3,
         availableCopies: 3,
       },
@@ -144,6 +193,7 @@ function seedDatabase() {
         genre: "History",
         cover: "🌍",
         coverClass: "cv-sky",
+        shelfNumber: "909 PAL",
         totalCopies: 2,
         availableCopies: 1,
       },
@@ -154,8 +204,75 @@ function seedDatabase() {
         genre: "Science",
         cover: "🧬",
         coverClass: "cv-crimson",
+        shelfNumber: "570 REE",
         totalCopies: 3,
         availableCopies: 3,
+      },
+      {
+        id: "b7",
+        title: "Chemistry: The Central Science",
+        author: "Theodore L. Brown",
+        genre: "Science",
+        cover: "🧪",
+        coverClass: "cv-sage",
+        shelfNumber: "540 BRO",
+        totalCopies: 2,
+        availableCopies: 2,
+      },
+      {
+        id: "b8",
+        title: "Half of a Yellow Sun",
+        author: "Chimamanda Ngozi Adichie",
+        genre: "Literature",
+        cover: "📙",
+        coverClass: "cv-crimson",
+        shelfNumber: "820 ADI",
+        totalCopies: 3,
+        availableCopies: 2,
+      },
+      {
+        id: "b9",
+        title: "So Long a Letter",
+        author: "Mariama Bâ",
+        genre: "Literature",
+        cover: "📓",
+        coverClass: "cv-slate",
+        shelfNumber: "820 BA",
+        totalCopies: 2,
+        availableCopies: 2,
+      },
+      {
+        id: "b10",
+        title: "Discrete Mathematics and Its Applications",
+        author: "Kenneth H. Rosen",
+        genre: "Mathematics",
+        cover: "📐",
+        coverClass: "cv-navy",
+        shelfNumber: "511 ROS",
+        totalCopies: 2,
+        availableCopies: 1,
+      },
+      {
+        id: "b11",
+        title: "World History: Patterns of Interaction",
+        author: "Roger B. Beck",
+        genre: "History",
+        cover: "🗺️",
+        coverClass: "cv-wine",
+        shelfNumber: "909 BEC",
+        totalCopies: 2,
+        availableCopies: 2,
+      },
+      {
+        id: "b12",
+        title: "Introduction to Algorithms",
+        author: "Cormen, Leiserson & Rivest",
+        genre: "Technology",
+        cover: "🖥️",
+        coverClass: "cv-sky",
+        shelfNumber: "005 COR",
+        totalCopies: 2,
+        availableCopies: 2,
       },
     ];
     saveBooks(books);
