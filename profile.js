@@ -76,6 +76,7 @@ function renderPersonalInfo(account) {
 function renderStudentBorrowing(account) {
   const borrows = getBorrows().filter((b) => b.username === account.username);
   const active = borrows.filter((b) => b.status === "active");
+  const reserved = borrows.filter((b) => b.status === "reserved");
   const returned = borrows.filter((b) => b.status === "returned");
   const overdue = active.filter((b) => borrowStatus(b) === "overdue");
 
@@ -83,6 +84,7 @@ function renderStudentBorrowing(account) {
   if (statsEl) {
     statsEl.innerHTML = `
       <div class="stat-card"><span class="num">${active.length}</span><span class="lbl">Books Borrowed</span></div>
+      <div class="stat-card"><span class="num">${reserved.length}</span><span class="lbl">Pending Pickup</span></div>
       <div class="stat-card"><span class="num">${returned.length}</span><span class="lbl">Books Returned</span></div>
       <div class="stat-card"><span class="num">${overdue.length}</span><span class="lbl">Overdue</span></div>
     `;
@@ -90,20 +92,32 @@ function renderStudentBorrowing(account) {
 
   const currentBody = document.getElementById("currentlyBorrowedBody");
   if (currentBody) {
-    if (active.length === 0) {
-      currentBody.innerHTML = `<tr><td colspan="4">No books currently borrowed.</td></tr>`;
+    const currentItems = [...reserved, ...active];
+    if (currentItems.length === 0) {
+      currentBody.innerHTML = `<tr><td colspan="4">No books currently borrowed or reserved.</td></tr>`;
     } else {
-      currentBody.innerHTML = active
+      currentBody.innerHTML = currentItems
         .map((b) => {
           const book = findBook(b.bookId);
           const status = borrowStatus(b);
-          const pillClass = status === "overdue" ? "pill-overdue" : "pill-due";
-          const label = status === "overdue" ? "Overdue" : "Due Soon";
+          let pillClass = "pill-due";
+          let label = "Due Soon";
+          let borrowedCol = formatDate(b.borrowDate);
+          let dueCol = formatDate(b.dueDate);
+          if (status === "overdue") {
+            pillClass = "pill-overdue";
+            label = "Overdue";
+          } else if (status === "reserved") {
+            pillClass = "pill-reserved";
+            label = "Awaiting Pickup";
+            borrowedCol = "—";
+            dueCol = "Collect by " + formatDateTime(reservationDeadline(b));
+          }
           return `
             <tr>
               <td>${book ? book.title : "—"}</td>
-              <td>${formatDate(b.borrowDate)}</td>
-              <td>${formatDate(b.dueDate)}</td>
+              <td>${borrowedCol}</td>
+              <td>${dueCol}</td>
               <td><span class="pill ${pillClass}">${label}</span></td>
             </tr>`;
         })

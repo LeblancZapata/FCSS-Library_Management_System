@@ -185,7 +185,7 @@ body::-webkit-scrollbar {
   width: 100%;
   z-index: 2;
 }
-#noAccountModal {
+.login-modal {
   display: none;
   position: fixed;
   top: 0;

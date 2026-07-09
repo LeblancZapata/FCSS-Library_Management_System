@@ -217,6 +217,8 @@ function seedDatabase() {
         returnDate: shift(-79),
         status: "returned",
       },
+      // Patricia's copy of Calculus — together with Leblanc's br1, this accounts
+      // for both of b3's copies being out (totalCopies: 2, availableCopies: 0).
       {
         id: "br6",
         bookId: "b3",
@@ -226,6 +228,8 @@ function seedDatabase() {
         returnDate: null,
         status: "active",
       },
+      // Patricia's copy of History — accounts for b5's one missing copy
+      // (totalCopies: 2, availableCopies: 1), since Leblanc's br5 is already returned.
       {
         id: "br7",
         bookId: "b5",
@@ -235,6 +239,7 @@ function seedDatabase() {
         returnDate: null,
         status: "active",
       },
+      // A returned book too, so Patricia's own profile has some history to show.
       {
         id: "br8",
         bookId: "b4",
@@ -277,9 +282,19 @@ function saveBorrows(borrows) {
   localStorage.setItem(DB_KEYS.borrows, JSON.stringify(borrows));
 }
 
-/*----- Live status of a borrow record ----- */
+/* Live status of a book, derived from its available copy count */
+function bookStatus(book) {
+  return book.availableCopies > 0 ? "available" : "borrowed";
+}
+
+/* Live status of a borrow record:
+   - "returned"/"reserved" are stored directly.
+   - "active" records become "overdue" automatically by comparing the
+     due date to today — never stored as a fixed label, so it's always
+     correct whenever the page is opened. */
 function borrowStatus(borrow) {
   if (borrow.status === "returned") return "returned";
+  if (borrow.status === "reserved") return "reserved";
   const due = new Date(borrow.dueDate);
   const today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -295,7 +310,46 @@ function formatDate(isoString) {
   });
 }
 
-/* ----- Borrowing / returning — the core library actions ----- */
+/* Same as formatDate, but includes the time — used for the reservation
+   pickup deadline specifically, since "48 hours from now" lands at a
+   precise moment, not just some point during a given day. */
+function formatDateTime(isoString) {
+  const d = new Date(isoString);
+  const datePart = formatDate(isoString);
+  const timePart = d.toLocaleTimeString("en-GB", {
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  });
+  return `${timePart}, ${datePart}`;
+}
+
+/* The actual moment a reservation will auto-expire, so the UI can show
+   it to the student instead of a reservation just silently vanishing
+   with no warning once RESERVATION_HOLD_HOURS has passed. */
+function reservationDeadline(borrow) {
+  const deadline = new Date(borrow.reserveDate);
+  deadline.setHours(deadline.getHours() + RESERVATION_HOLD_HOURS);
+  return deadline.toISOString();
+}
+
+/* ----- Borrowing / returning — the core library actions.
+   Because this is a physical library, a click on a webpage can't
+   actually hand a book to a student — so borrowing is a two-step
+   process, matching how a real hold/reservation system works:
+
+     1. reserveBook()   — a student requests a book online. The
+                           copy is set aside (no longer available
+                           to others), but no loan has started yet.
+     2. confirmPickup()  — a librarian runs this once the student
+                           physically shows up and takes the book.
+                           THIS is when the 14-day due date starts.
+     3. returnBook()     — a librarian runs this once the student
+                           physically hands the book back.
+
+   A reservation can also be cancelled (cancelReservation()) if the
+   student never shows up, releasing the copy back to the catalog.
+----- */
 
 const MAX_BOOKS_PER_STUDENT = 3;
 const LOAN_PERIOD_DAYS = 14;
