@@ -4,6 +4,7 @@ if (currentSession && currentSession.role === "librarian") {
   wireLibrarianTabs();
   renderOverview();
   renderManageCatalog();
+  renderManagePickups();
   renderManageBorrows();
   renderManageAccounts();
   wireLibrarianForms();
@@ -42,12 +43,14 @@ function renderOverview() {
     (b) => borrowStatus(b) === "active" || borrowStatus(b) === "overdue",
   );
   const overdue = borrows.filter((b) => borrowStatus(b) === "overdue");
+  const pending = borrows.filter((b) => b.status === "reserved");
   const students = accounts.filter((a) => a.role === "student");
 
   const stats = [
     { num: books.length, lbl: "Titles in Catalog" },
     { num: `${availableCopies}/${totalCopies}`, lbl: "Copies Available" },
     { num: activeBorrows.length, lbl: "Active Borrows" },
+    { num: pending.length, lbl: "Pending Pickup" },
     { num: overdue.length, lbl: "Overdue" },
     { num: students.length, lbl: "Registered Students" },
   ];
@@ -61,8 +64,10 @@ function renderOverview() {
 
   const activityBody = document.querySelector("#recentActivityTable tbody");
   if (activityBody) {
+    //
+    const recordDate = (b) => b.returnDate || b.borrowDate || b.reserveDate;
     const recent = [...borrows]
-      .sort((a, b) => new Date(b.borrowDate) - new Date(a.borrowDate))
+      .sort((a, b) => new Date(recordDate(b)) - new Date(recordDate(a)))
       .slice(0, 8);
     activityBody.innerHTML = recent
       .map((b) => {
@@ -73,8 +78,8 @@ function renderOverview() {
           <tr>
             <td>${book ? book.title : "—"}</td>
             <td>${account ? account.fullName : b.username}</td>
-            <td>${formatDate(b.borrowDate)}</td>
-            <td>${formatDate(b.dueDate)}</td>
+            <td>${b.borrowDate ? formatDate(b.borrowDate) : "—"}</td>
+            <td>${b.dueDate ? formatDate(b.dueDate) : "—"}</td>
             <td>${statusPill(status)}</td>
           </tr>`;
       })
@@ -87,6 +92,8 @@ function statusPill(status) {
     return `<span class="pill pill-overdue">Overdue</span>`;
   if (status === "returned")
     return `<span class="pill pill-ontime">Returned</span>`;
+  if (status === "reserved")
+    return `<span class="pill pill-reserved">Reserved</span>`;
   return `<span class="pill pill-due">Active</span>`;
 }
 
@@ -247,6 +254,60 @@ function wireLibrarianForms() {
   }
 }
 
+/* ---------------- Pending Pickup (reservations) ---------------- */
+
+function renderManagePickups() {
+  const body = document.querySelector("#managePickupsTable tbody");
+  if (!body) return;
+
+  const pending = getBorrows().filter((b) => b.status === "reserved");
+
+  if (pending.length === 0) {
+    body.innerHTML = `<tr><td colspan="5">No pending reservations right now.</td></tr>`;
+  } else {
+    body.innerHTML = pending
+      .map((b) => {
+        const book = findBook(b.bookId);
+        const account = findAccount(b.username);
+        return `
+          <tr>
+            <td>${book ? book.title : "—"}</td>
+            <td>${account ? account.fullName : b.username}</td>
+            <td>${formatDate(b.reserveDate)}</td>
+            <td>${formatDateTime(reservationDeadline(b))}</td>
+            <td>
+              <button type="button" class="btn-action btn-primary" data-confirm-pickup="${b.id}">Confirm Pickup</button>
+              <button type="button" class="btn-action btn-secondary" data-cancel-reservation="${b.id}">Cancel</button>
+            </td>
+          </tr>`;
+      })
+      .join("");
+  }
+
+  body.querySelectorAll("[data-confirm-pickup]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      confirmPickup(btn.getAttribute("data-confirm-pickup"));
+      renderManagePickups();
+      renderManageBorrows();
+      renderOverview();
+    });
+  });
+
+  body.querySelectorAll("[data-cancel-reservation]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (
+        !confirm(
+          "Cancel this reservation and release the copy back to the catalog?",
+        )
+      )
+        return;
+      cancelReservation(btn.getAttribute("data-cancel-reservation"));
+      renderManagePickups();
+      renderManageCatalog();
+      renderOverview();
+    });
+  });
+}
 /* ---------------- Manage Borrows ---------------- */
 
 function renderManageBorrows() {

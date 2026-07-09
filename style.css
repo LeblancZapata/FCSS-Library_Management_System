@@ -223,10 +223,6 @@ body::-webkit-scrollbar {
 
 /* ===== STUDENT DASHBOARD ===== */
 
-#content {
-  padding: 20px;
-}
-
 .dashboard {
   overflow: auto;
   width: 100w;
