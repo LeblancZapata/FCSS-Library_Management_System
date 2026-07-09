@@ -1,5 +1,16 @@
 /*===== FCSS Library — Shared UI behaviors for Students and Librarians ===== */
 
+/* ----- Header "Hi, <name>" greeting ----- */
+function renderWelcomeName() {
+  if (typeof currentSession === "undefined" || !currentSession) return;
+  const welcomeEl = document.getElementById("welcomeName");
+  const account = findAccount(currentSession.username);
+  if (welcomeEl && account) {
+    welcomeEl.textContent = `Hi, ${account.fullName.split(" ")[0]}`;
+  }
+}
+renderWelcomeName();
+
 /*---- send librarians to their own dashboard when they click "Home"----- */
 const navHomeItem = document.getElementById("navHome");
 if (navHomeItem && typeof getSession === "function") {
@@ -48,6 +59,22 @@ if (noAccountLink && noAccountModal && closeModalBtn) {
   });
 }
 
+/*----- LOGIN PAGE — "Forgot Password?" modal-----*/
+const forgotPasswordLink = document.getElementById("forgotPasswordLink");
+const forgotPasswordModal = document.getElementById("forgotPasswordModal");
+const closeForgotPasswordBtn = document.getElementById(
+  "closeForgotPasswordModal",
+);
+if (forgotPasswordLink && forgotPasswordModal && closeForgotPasswordBtn) {
+  forgotPasswordLink.addEventListener("click", (e) => {
+    e.preventDefault();
+    forgotPasswordModal.style.display = "block";
+  });
+  closeForgotPasswordBtn.addEventListener("click", () => {
+    forgotPasswordModal.style.display = "none";
+  });
+}
+
 /* ----- LOGIN PAGE — Login form ------ */
 const loginForm = document.getElementById("login-form");
 const errorMessage = document.getElementById("errorMessage");
@@ -85,16 +112,6 @@ if (loginForm && passwordInput) {
       result.session.role === "librarian" ? "librarian.html" : "index.html";
   });
 }
-/* ----- Header "Hi, <name>" greeting ----- */
-function renderWelcomeName() {
-  if (typeof currentSession === "undefined" || !currentSession) return;
-  const welcomeEl = document.getElementById("welcomeName");
-  const account = findAccount(currentSession.username);
-  if (welcomeEl && account) {
-    welcomeEl.textContent = `Hi, ${account.fullName.split(" ")[0]}`;
-  }
-}
-renderWelcomeName();
 
 /* -----CATALOG PAGE — Filter tab switching-----*/
 document.querySelectorAll('a[href^="#"]').forEach((a) => {

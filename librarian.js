@@ -357,13 +357,17 @@ function renderManageAccounts() {
     .map((a) => {
       const contact = a.email || a.phone || "—";
       const isSelf = a.username === currentSession.username;
+      const actions = isSelf
+        ? ""
+        : `<button type="button" class="btn-action btn-secondary" data-reset-password="${a.username}">Reset Password</button>
+           <button type="button" class="btn-action btn-secondary" data-delete-account="${a.username}">Delete</button>`;
       return `
         <tr>
           <td>${a.username}</td>
           <td>${a.fullName}</td>
           <td>${a.role}</td>
           <td>${contact}</td>
-          <td>${isSelf ? "" : `<button type="button" class="btn-action btn-secondary" data-delete-account="${a.username}">Delete</button>`}</td>
+          <td>${actions}</td>
         </tr>`;
     })
     .join("");
@@ -376,6 +380,30 @@ function renderManageAccounts() {
       saveAccounts(getAccounts().filter((a) => a.username !== username));
       renderManageAccounts();
       renderOverview();
+    });
+  });
+
+  body.querySelectorAll("[data-reset-password]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const username = btn.getAttribute("data-reset-password");
+      if (
+        !confirm(
+          `Reset the password for ${username}? Their old password will stop working immediately.`,
+        )
+      )
+        return;
+
+      const accounts = getAccounts();
+      const account = accounts.find((a) => a.username === username);
+      if (!account) return;
+
+      const newPassword = generatePassword();
+      account.password = newPassword;
+      saveAccounts(accounts);
+
+      alert(
+        `Password reset for ${username}.\n\nNew temporary password: ${newPassword}\n\nShare this with them directly — it won't be shown again. They can change it themselves afterward from their Profile page.`,
+      );
     });
   });
 }
