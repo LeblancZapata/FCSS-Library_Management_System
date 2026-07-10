@@ -116,7 +116,7 @@ function seedDatabase() {
         dob: "2008-03-14",
         phone: "+237 670 12 34 56",
         email: "leblanctsane3@gmail.com",
-        photo: "Profile image.jpeg",
+        photo: "",
       },
       {
         username: generateStudentUsername("Form 3", "B", 35),
@@ -137,7 +137,7 @@ function seedDatabase() {
         librarianId: "L001",
         phone: "+237 696 232 685",
         email: "elterry@gmail.com",
-        photo: " ",
+        photo: "Profile image.jpeg",
       },
     ];
     saveAccounts(accounts);
