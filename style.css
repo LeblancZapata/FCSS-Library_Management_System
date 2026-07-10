@@ -604,11 +604,6 @@ section {
   transition: opacity 0.3s ease;
 }
 
-/* ===== LIBRARIAN PAGE ===== */
-.lib-tab-panel {
-  display: none;
-}
-
 /* ===== CATALOG PAGE ===== */
 .catalog-hero {
   position: relative;
@@ -1411,6 +1406,9 @@ section {
 }
 
 /* ===== LIBRARIAN DASHBOARD =====*/
+.lib-tab-panel.hidden-tab {
+  display: none;
+}
 .lib-tabs {
   margin: 20px auto 24px;
   max-width: 1100px;

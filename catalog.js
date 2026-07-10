@@ -39,7 +39,7 @@ function renderCatalog() {
       if (isStudent) {
         actionsHtml =
           status === "available"
-            ? `<button class="btn-action btn-primary" data-borrow="${book.id}">Borrow</button>`
+            ? `<button class="btn-action btn-primary" data-reserve="${book.id}">Reserve</button>`
             : `<button class="btn-action btn-primary" disabled>Unavailable</button>`;
       } else {
         actionsHtml = `<a href="index.html" class="btn-action btn-secondary">Manage in Dashboard</a>`;

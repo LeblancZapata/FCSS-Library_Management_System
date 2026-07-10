@@ -23,8 +23,8 @@ function renderMyBorrowsWidget(username) {
     .map((b) => {
       const book = findBook(b.bookId);
       const status = borrowStatus(b);
-      const pillClass = "pill-due";
-      const label = "Due " + formatDate(b.dueDate);
+      let pillClass = "pill-due";
+      let label = "Due " + formatDate(b.dueDate);
       if (status === "overdue") {
         pillClass = "pill-overdue";
         label = "Overdue";

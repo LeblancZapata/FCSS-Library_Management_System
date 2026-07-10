@@ -19,10 +19,10 @@ function wireLibrarianTabs() {
       tabs.forEach((t) => t.classList.remove("active"));
       tab.classList.add("active");
       document.querySelectorAll(".lib-tab-panel").forEach((panel) => {
-        panel.style.display = "none";
+        panel.classList.add("hidden-tab");
       });
       const target = document.getElementById("tab-" + tab.dataset.tab);
-      if (target) target.style.display = "block";
+      if (target) target.classList.remove("hidden-tab");
     });
   });
 }
