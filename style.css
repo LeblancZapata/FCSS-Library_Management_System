@@ -435,8 +435,10 @@ nav.main-menu ul {
   align-items: center;
   justify-content: center;
   padding: 90px 20px;
-  background: url("https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1350&q=80")
-    no-repeat center center;
+  background:
+    linear-gradient(180deg, rgba(15, 15, 30, 0.55), rgba(15, 15, 30, 0.55)),
+    url("https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1350&q=80")
+      no-repeat center center;
   background-size: cover;
   color: var(--white);
   position: relative;
@@ -457,7 +459,7 @@ nav.main-menu ul {
 .hero h2 {
   font-size: 1.5rem;
   font-weight: 300;
-  color: var(--gold);
+  color: var(--sky-light);
   text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
 }
 
@@ -517,6 +519,7 @@ nav.main-menu ul {
   padding: 16px;
   background-color: var(--white);
   border-radius: 10px;
+  box-sizing: border-box;
   box-shadow: 0 4px 14px rgba(15, 15, 30, 0.14);
 }
 
@@ -538,6 +541,7 @@ nav.main-menu ul {
   flex-direction: column;
   align-items: center;
   gap: 5px;
+  box-sizing: border-box;
   box-shadow: 0 4px 14px rgba(15, 15, 30, 0.14);
 }
 
@@ -710,24 +714,42 @@ section {
 .catalog-bg {
   position: absolute;
   inset: 0;
-  background-image: url("https://loatad.org/wp-content/uploads/2025/01/the-african-writers-shelves-at-the-library-of-african-and-the-african-diaspora-loatad-may-2020-edited-2.jpg");
+  background-image:
+    linear-gradient(180deg, rgba(15, 15, 30, 0.6), rgba(15, 15, 30, 0.65)),
+    url("https://loatad.org/wp-content/uploads/2025/01/the-african-writers-shelves-at-the-library-of-african-and-the-african-diaspora-loatad-may-2020-edited-2.jpg");
   background-size: cover;
   background-position: center;
   z-index: 0;
 }
 
+.catalog-page {
+  background: var(--sky-light);
+}
+
 .catalog-badge {
   display: inline-block;
-  font-size: 0.72rem;
+  font-size: 0.85rem;
   font-weight: 700;
-  letter-spacing: 0.14rem;
+  letter-spacing: 0.12rem;
   text-transform: uppercase;
   color: var(--gold);
-  border: 1px solid rgba(245, 197, 24, 0.35);
-  background: rgba(245, 197, 24, 0.08);
-  padding: 0.4rem 1.1rem;
+  border: 1px solid rgba(245, 197, 24, 0.5);
+  background: rgba(245, 197, 24, 0.15);
+  padding: 0.5rem 1.2rem;
   border-radius: 2rem;
   margin-bottom: 1.2rem;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.catalog-content {
+  position: relative;
+  z-index: 1;
+}
+
+.catalog-section {
+  background: var(--white);
+  border-radius: 30px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
 }
 
 .catalog-content h1 {
@@ -743,7 +765,9 @@ section {
 
 .catalog-content p {
   color: var(--sky-light);
-  font-size: 1.05rem;
+  font-size: 1.2rem;
+  font-weight: 500;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
   margin: 1.8rem;
 }
 
@@ -1045,8 +1069,7 @@ section {
 .panel-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1.4rem;
-  margin-top: 2.6rem;
+  gap: 2.5rem;
 }
 
 .info-panel {
@@ -1432,7 +1455,7 @@ section {
 }
 .reservation-notice {
   max-width: 1100px;
-  margin: 1.5rem auto;
+  margin: 4.5rem auto 0.25rem;
   padding: 0.9rem 1.4rem;
   background: #e0e7ff;
   border: 1px solid #c7d2fe;
