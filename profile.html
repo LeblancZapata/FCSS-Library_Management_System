@@ -62,63 +62,70 @@
         </div>
       </section>
 
-      <div class="profile-body">
-        <!-- Left Column -->
-        <div class="profile-card">
-          <h2>Edit My Information</h2>
-          <form id="editInfoForm" class="lib-form edit-info-form">
-            <input
-              type="text"
-              id="editFullName"
-              placeholder="Full name"
-              required
-            />
-            <div id="editDobField">
-              <label for="editDob" class="form-label">Date of birth</label>
-              <input type="date" id="editDob" />
-            </div>
-            <input type="tel" id="editPhone" placeholder="Phone number" />
-            <input type="email" id="editEmail" placeholder="Email address" />
-            <div id="editInfoMessage" class="error-message"></div>
-            <button type="submit" class="btn-action btn-primary">
-              Save Information
-            </button>
-          </form>
-        </div>
+      <div class="profile-section-bg">
+        <div class="profile-body">
+          <!-- Left Column -->
+          <div class="profile-card">
+            <h2>Edit My Information</h2>
+            <form id="editInfoForm" class="lib-form edit-info-form">
+              <label for="editFullName" class="form-label">Full name</label>
+              <input
+                type="text"
+                id="editFullName"
+                placeholder="Full name"
+                required
+              />
+              <div id="editDobField">
+                <label for="editDob" class="form-label">Date of birth</label>
+                <input type="date" id="editDob" />
+              </div>
+              <label for="editPhone" class="form-label">Phone number</label>
+              <input type="tel" id="editPhone" placeholder="Phone number" />
 
-        <div class="profile-card">
-          <h2>Personal Information</h2>
-          <div id="personalInfoRows"><!-- filled by profile.js --></div>
-        </div>
+              <label for="editEmail" class="form-label">Email address</label>
+              <input type="email" id="editEmail" placeholder="Email address" />
 
-        <div class="profile-card">
-          <h2>Change Password</h2>
-          <form id="changePasswordForm" class="lib-form">
-            <input
-              type="password"
-              id="currentPassword"
-              placeholder="Current password"
-              required
-            />
-            <input
-              type="password"
-              id="newPassword"
-              placeholder="New password (min. 6 characters)"
-              minlength="6"
-              required
-            />
-            <input
-              type="password"
-              id="confirmPassword"
-              placeholder="Confirm new password"
-              minlength="6"
-              required
-            />
-            <div id="passwordChangeMessage" class="error-message"></div>
-            <button type="submit" class="btn-action btn-primary">
-              Update Password
-            </button>
-          </form>
+              <div id="editInfoMessage" class="error-message"></div>
+              <button type="submit" class="btn-action btn-primary">
+                Save Information
+              </button>
+            </form>
+          </div>
+
+          <div class="profile-card">
+            <h2>Personal Information</h2>
+            <div id="personalInfoRows"><!-- filled by profile.js --></div>
+          </div>
+
+          <div class="profile-card">
+            <h2>Change Password</h2>
+            <form id="changePasswordForm" class="lib-form">
+              <input
+                type="password"
+                id="currentPassword"
+                placeholder="Current password"
+                required
+              />
+              <input
+                type="password"
+                id="newPassword"
+                placeholder="New password (min. 6 characters)"
+                minlength="6"
+                required
+              />
+              <input
+                type="password"
+                id="confirmPassword"
+                placeholder="Confirm new password"
+                minlength="6"
+                required
+              />
+              <div id="passwordChangeMessage" class="error-message"></div>
+              <button type="submit" class="btn-action btn-primary">
+                Update Password
+              </button>
+            </form>
+          </div>
         </div>
       </div>
 
@@ -126,34 +133,36 @@
       <div id="studentBorrowingInfo">
         <div class="stat-cards" id="profileStats"></div>
 
-        <div class="profile-card">
-          <h2>Currently Borrowed</h2>
-          <table class="borrowed-table">
-            <thead>
-              <tr>
-                <th>Title</th>
-                <th>Borrowed</th>
-                <th>Due Date</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody id="currentlyBorrowedBody"></tbody>
-          </table>
-        </div>
+        <div class="borrow-tables-row">
+          <div class="profile-card">
+            <h2>Currently Borrowed</h2>
+            <table class="borrowed-table">
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Borrowed</th>
+                  <th>Due Date</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="currentlyBorrowedBody"></tbody>
+            </table>
+          </div>
 
-        <div class="profile-card">
-          <h2>Borrowing History</h2>
-          <table class="borrowed-table">
-            <thead>
-              <tr>
-                <th>Title</th>
-                <th>Borrowed</th>
-                <th>Returned</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody id="borrowingHistoryBody"></tbody>
-          </table>
+          <div class="profile-card">
+            <h2>Borrowing History</h2>
+            <table class="borrowed-table">
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Borrowed</th>
+                  <th>Returned</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="borrowingHistoryBody"></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </main>
@@ -173,7 +182,7 @@
           <h3>Information</h3>
           <ul class="contact-info">
             <li><span>📍</span>Obili, Yaounde, Cameroon</li>
-            <li><span>📞</span>+237 696 232 685</li>
+            <li><span>📞</span>+237 696 23 26 85</li>
             <li><span>📧</span>library@fcss.edu.cm</li>
           </ul>
         </div>
