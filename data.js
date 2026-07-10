@@ -127,7 +127,7 @@ function seedDatabase() {
         dob: "2010-08-02",
         phone: "+237 675 44 21 09",
         email: "ngupatricia35@gmail.com",
-        photo: " ",
+        photo: "",
       },
       {
         username: generateLibrarianUsername(1, "Elad"),
@@ -231,7 +231,7 @@ function seedDatabase() {
         coverClass: "cv-crimson",
         shelfNumber: "820 ADI",
         totalCopies: 3,
-        availableCopies: 2,
+        availableCopies: 3,
       },
       {
         id: "b9",
@@ -253,7 +253,7 @@ function seedDatabase() {
         coverClass: "cv-navy",
         shelfNumber: "511 ROS",
         totalCopies: 2,
-        availableCopies: 1,
+        availableCopies: 2,
       },
       {
         id: "b11",

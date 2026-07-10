@@ -116,7 +116,7 @@ function renderManageCatalog() {
           <td>${b.shelfNumber || "—"}</td>
           <td>${b.availableCopies}/${b.totalCopies}</td>
           <td><span class="status-stamp status-stamp-${status}">${badgeLabel}</span></td>
-          <td><button type="button" class="btn-action btn-secondary" data-delete-book="${b.id}">Delete</button></td>
+          <td><button type="button" class="btn-action btn-light-secondary" data-delete-book="${b.id}">Delete</button></td>
         </tr>`;
     })
     .join("");
@@ -280,7 +280,7 @@ function renderManagePickups() {
             <td>${formatDateTime(reservationDeadline(b))}</td>
             <td>
               <button type="button" class="btn-action btn-primary" data-confirm-pickup="${b.id}">Confirm Pickup</button>
-              <button type="button" class="btn-action btn-secondary" data-cancel-reservation="${b.id}">Cancel</button>
+              <button type="button" class="btn-action btn-light-secondary" data-cancel-reservation="${b.id}">Cancel</button>
             </td>
           </tr>`;
       })
@@ -362,8 +362,8 @@ function renderManageAccounts() {
       const isSelf = a.username === currentSession.username;
       const actions = isSelf
         ? ""
-        : `<button type="button" class="btn-action btn-secondary" data-reset-password="${a.username}">Reset Password</button>
-           <button type="button" class="btn-action btn-secondary" data-delete-account="${a.username}">Delete</button>`;
+        : `<button type="button" class="btn-action btn-light-secondary" data-reset-password="${a.username}">Reset Password</button>
+           <button type="button" class="btn-action btn-light-secondary" data-delete-account="${a.username}">Delete</button>`;
       return `
         <tr>
           <td>${a.username}</td>
