@@ -102,14 +102,15 @@ body::-webkit-scrollbar {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-bottom: 20px;
+  padding-bottom: 14px;
+  padding-top: 25px;
   border-top: 4px solid var(--crimson);
 }
 
 .login-card label {
   align-self: flex-start;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 700;
   color: var(--navy);
   margin-top: 6px;
   text-align: left;
@@ -136,7 +137,7 @@ body::-webkit-scrollbar {
   border-radius: 8px;
   font-weight: bold;
   cursor: pointer;
-  margin-top: 10px;
+  margin-top: 14px;
   transition:
     background 0.3s,
     color 0.3s;
@@ -180,9 +181,10 @@ body::-webkit-scrollbar {
 
 .login-links {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
+  gap: 32px;
   width: 100%;
-  margin-top: 14px;
+  margin-top: 8px;
 }
 #noAccountLink,
 #forgotPasswordLink {
@@ -254,13 +256,14 @@ body::-webkit-scrollbar {
 
 /* Header */
 header {
-  background: var(--white);
+  background: var(--sky-light);
   padding: 10px 24px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   box-shadow: 0 4px 6px rgba(3, 32, 78, 0.08);
   gap: 24px;
+  margin: 0 auto;
   position: sticky;
   top: 0;
   z-index: 50;
@@ -273,7 +276,6 @@ header {
 }
 
 nav.main-menu {
-  flex: 1;
   display: flex;
   justify-content: center;
 }
@@ -338,6 +340,69 @@ nav.main-menu {
   width: auto;
 }
 
+.mobile-menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 26px;
+  height: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+.mobile-menu-toggle span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background: var(--navy);
+  border-radius: 2px;
+}
+
+.mobile-nav-panel {
+  display: contents;
+}
+
+@media (max-width: 700px) {
+  .mobile-menu-toggle {
+    display: flex;
+  }
+  header {
+    flex-wrap: wrap;
+  }
+  .mobile-nav-panel {
+    display: none;
+    width: 100%;
+    order: 3;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 12px;
+  }
+  .mobile-nav-panel.nav-open {
+    display: flex;
+  }
+  .main-menu {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+  .main-menu li {
+    display: block;
+    width: 100%;
+  }
+  .main-menu a {
+    display: block;
+    padding: 10px 15px;
+  }
+  .header-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+    padding: 12px 0 0;
+    border-top: 1px solid #eee;
+  }
+}
 .hero {
   text-align: center;
   min-height: 35vh;
@@ -379,7 +444,7 @@ nav.main-menu {
   padding: 20px;
   width: 100%;
   margin: 0;
-  background-color: transparent;
+  background-color: var(--sky-light);
   box-sizing: border-box;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
@@ -1145,9 +1210,6 @@ section {
   }
 }
 @media (max-width: 600px) {
-  .main-menu {
-    display: none;
-  }
   .book-grid .online-grid {
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   }
@@ -1408,7 +1470,7 @@ section {
 }
 
 /* ===== LIBRARIAN DASHBOARD =====*/
-.lib-tab-panel.hidden-tab {
+.hidden-tab {
   display: none;
 }
 .lib-tabs {

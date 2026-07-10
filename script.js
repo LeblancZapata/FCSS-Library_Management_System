@@ -137,3 +137,13 @@ document.querySelectorAll('a[href^="#"]').forEach((a) => {
     }
   });
 });
+
+/*----- Mobile hamburger menu toggle -----*/
+const mobileMenuToggle = document.getElementById("mobileMenuToggle");
+const mobileNavPanel = document.querySelector(".mobile-nav-panel");
+if (mobileMenuToggle && mobileNavPanel) {
+  mobileMenuToggle.addEventListener("click", () => {
+    const isOpen = mobileNavPanel.classList.toggle("nav-open");
+    mobileMenuToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+  });
+}

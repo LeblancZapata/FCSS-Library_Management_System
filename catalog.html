@@ -22,17 +22,27 @@
         <img src="Franky_Logo.png" alt="FCSS logo" />
         <strong>FCSS Library</strong>
       </div>
-      <nav class="main-menu">
-        <ul>
-          <li id="navHome"><a href="index.html">Home</a></li>
-          <li><a href="catalog.html" class="active">Catalog</a></li>
-          <li><a href="profile.html">Profile</a></li>
-        </ul>
-      </nav>
-      <div class="header-actions">
-        <span id="welcomeName" class="welcome-name"></span>
-        <button id="logoutBtn" type="button">Logout</button>
+      <div class="mobile-nav-panel">
+        <nav class="main-menu">
+          <ul>
+            <li id="navHome"><a href="index.html">Home</a></li>
+            <li><a href="catalog.html" class="active">Catalog</a></li>
+            <li><a href="profile.html">Profile</a></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <span id="welcomeName" class="welcome-name"></span>
+          <button id="logoutBtn" type="button">Logout</button>
+        </div>
       </div>
+      <button
+        id="mobileMenuToggle"
+        class="mobile-menu-toggle"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+      >
+        <span></span><span></span><span></span>
+      </button>
     </header>
 
     <main>
