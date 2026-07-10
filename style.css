@@ -96,7 +96,7 @@ body::-webkit-scrollbar {
   width: 90%;
   max-width: 300px;
   margin-top: 0;
-  text-align: center;
+  text-align: left;
   animation: fadeInUp 1.2s ease-out;
   box-sizing: border-box;
   display: flex;
@@ -136,7 +136,7 @@ body::-webkit-scrollbar {
   border-radius: 8px;
   font-weight: bold;
   cursor: pointer;
-  margin-top: 26px;
+  margin-top: 10px;
   transition:
     background 0.3s,
     color 0.3s;
@@ -316,7 +316,7 @@ nav.main-menu {
   padding: 8px 15px;
   transition:
     background 0.3s,
-    coloe 0.3s;
+    color 0.3s;
   border-radius: 5px;
 }
 
@@ -835,14 +835,6 @@ section {
   border: 1px solid rgba(26, 26, 46, 0.15);
 }
 
-.book-cover span {
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.08rem;
-  text-transform: uppercase;
-  opacity: 0.7;
-}
-
 .cv-crimson {
   background: linear-gradient(160deg, #6e0d17, #8c0f1e);
 }
@@ -1231,6 +1223,16 @@ section {
   margin: 0 0 1rem;
   padding-bottom: 0.6rem;
   border-bottom: 2px solid var(--light-gray);
+}
+
+.profile-initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--navy);
+  color: var(--gold);
+  font-size: 2rem;
+  font-weight: 800;
 }
 
 .info-row {

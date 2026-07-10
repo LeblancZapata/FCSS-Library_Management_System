@@ -206,6 +206,7 @@ function wireLibrarianForms() {
         dob: "",
         phone: "",
         email: "",
+        photo: " ",
       });
       saveAccounts(accounts);
       addStudentForm.reset();
@@ -243,6 +244,7 @@ function wireLibrarianForms() {
         librarianId: "L" + String(number).padStart(3, "0"),
         phone,
         email,
+        photo: " ",
       });
       saveAccounts(accounts);
       addLibrarianForm.reset();
@@ -407,4 +409,18 @@ function renderManageAccounts() {
       );
     });
   });
+}
+
+function handlePhotoUpload(username, file) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    const accounts = getAccounts();
+    const account = accounts.find((a) => a.username === username);
+    if (account) {
+      account.photo = reader.result;
+      saveAccounts(accounts);
+      renderManageAccounts();
+    }
+  };
+  reader.readAsDataURL(file);
 }

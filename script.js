@@ -124,7 +124,7 @@ if (loginForm && passwordInput) {
   });
 }
 
-/* -----CATALOG PAGE — Filter tab switching-----*/
+/* -----Smooth scroll for in-page anchor links-----*/
 document.querySelectorAll('a[href^="#"]').forEach((a) => {
   a.addEventListener("click", (e) => {
     const targetId = a.getAttribute("href");

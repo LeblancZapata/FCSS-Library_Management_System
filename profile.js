@@ -24,9 +24,27 @@ function renderProfileHero(account) {
   const sublineEl = document.getElementById("profileSubline");
   const emailEl = document.getElementById("profileEmail");
   const tagEl = document.getElementById("profileTag");
+  const avatarImg = document.getElementById("profileAvatar");
+  const avatarInitials = document.getElementById("profileInitials");
 
   if (nameEl) nameEl.textContent = account.fullName;
   if (emailEl) emailEl.textContent = account.email || "—";
+
+  if (account.photo) {
+    avatarImg.src = account.photo;
+    avatarImg.classList.remove("hidden-tab");
+    avatarInitials.classList.add("hidden-tab");
+  } else {
+    const initials = account.fullName
+      .split(" ")
+      .map((part) => part[0])
+      .join("")
+      .slice(0, 2)
+      .toUpperCase();
+    avatarInitials.textContent = initials;
+    avatarInitials.classList.remove("hidden-tab");
+    avatarImg.classList.add("hidden-tab");
+  }
 
   if (account.role === "student") {
     if (sublineEl)
