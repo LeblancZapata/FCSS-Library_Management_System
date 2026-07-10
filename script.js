@@ -8,6 +8,10 @@ function renderWelcomeName() {
   if (welcomeEl && account) {
     welcomeEl.textContent = `Hi, ${account.fullName.split(" ")[0]}`;
   }
+  const welcomeMobileEl = document.querySelector(".welcome-name-mobile");
+  if (welcomeMobileEl && account) {
+    welcomeMobileEl.textContent = `Hi, ${account.fullName.split(" ")[0]}`;
+  }
 }
 renderWelcomeName();
 
