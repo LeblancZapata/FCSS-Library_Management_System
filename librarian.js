@@ -142,6 +142,17 @@ function renderManageCatalog() {
 }
 
 function wireLibrarianForms() {
+  const photoInput = document.getElementById("photoUploadInput");
+  if (photoInput) {
+    photoInput.addEventListener("change", () => {
+      const file = photoInput.files[0];
+      const username = photoInput.dataset.targetUsername;
+      if (file && username) {
+        handlePhotoUpload(username, file);
+      }
+      photoInput.value = "";
+    });
+  }
   const addBookForm = document.getElementById("addBookForm");
   if (addBookForm) {
     addBookForm.addEventListener("submit", (e) => {
@@ -362,10 +373,12 @@ function renderManageAccounts() {
     .map((a) => {
       const contact = a.email || a.phone || "—";
       const isSelf = a.username === currentSession.username;
+      const changePhotoBtn = `<button type="button" class="btn-action btn-light-secondary" data-change-photo="${a.username}">Change Photo</button>`;
       const actions = isSelf
-        ? ""
-        : `<button type="button" class="btn-action btn-light-secondary" data-reset-password="${a.username}">Reset Password</button>
-           <button type="button" class="btn-action btn-light-secondary" data-delete-account="${a.username}">Delete</button>`;
+        ? changePhotoBtn
+        : `${changePhotoBtn}
+     <button type="button" class="btn-action btn-light-secondary" data-reset-password="${a.username}">Reset Password</button>
+     <button type="button" class="btn-action btn-light-secondary" data-delete-account="${a.username}">Delete</button>`;
       return `
         <tr>
           <td>${a.username}</td>
@@ -413,6 +426,14 @@ function renderManageAccounts() {
       await showAlert(
         `Password reset for ${username}.\n\nNew temporary password: ${newPassword}\n\nShare this with them directly — it won't be shown again. They can change it themselves afterward from their Profile page.`,
       );
+    });
+  });
+  body.querySelectorAll("[data-change-photo]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const username = btn.getAttribute("data-change-photo");
+      const input = document.getElementById("photoUploadInput");
+      input.dataset.targetUsername = username;
+      input.click();
     });
   });
 }

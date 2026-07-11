@@ -476,8 +476,12 @@ const LOAN_PERIOD_DAYS = 14;
 const RESERVATION_HOLD_HOURS = 48;
 const OVERDUE_FINE_PER_DAY = 100; // FCFA per day late
 
+/* A day only counts once it has fully ended. This is more fair
+   to students, since they get the whole day to bring the book back which could land on sundays.*/
 function calculateFine(borrow) {
   if (borrowStatus(borrow) !== "overdue") return 0;
+  const [year, month, day] = borrow.dueDate.split("-").map(Number);
+  const dueEnd = new Date(year, month - 1, day + 1);
   const due = new Date(borrow.dueDate);
   const today = new Date();
   today.setHours(0, 0, 0, 0);
