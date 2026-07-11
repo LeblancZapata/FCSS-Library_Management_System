@@ -1625,3 +1625,34 @@ section {
   padding: 6px 12px;
   font-size: 12px;
 }
+
+.custom-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 15, 30, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.custom-modal {
+  background: var(--white);
+  border-radius: 14px;
+  padding: 1.8rem;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  border-top: 4px solid var(--crimson);
+  text-align: center;
+}
+.custom-modal p {
+  color: var(--navy);
+  font-size: 1rem;
+  margin: 0 0 1.5rem;
+  line-height: 1.5;
+}
+.custom-modal-actions {
+  display: flex;
+  gap: 0.8rem;
+  justify-content: center;
+}

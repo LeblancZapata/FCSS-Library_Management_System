@@ -65,16 +65,16 @@ function renderCatalog() {
 
   if (isStudent) {
     grid.querySelectorAll("[data-reserve]").forEach((btn) => {
-      btn.addEventListener("click", () => {
+      btn.addEventListener("click", async () => {
         const result = reserveBook(
           currentSession.username,
           btn.getAttribute("data-reserve"),
         );
         if (!result.ok) {
-          alert(result.reason);
+          await showAlert(result.reason);
           return;
         }
-        alert(
+        await showAlert(
           "Reserved. Head to the library to pick it up — the librarian will check you out when you arrive.",
         );
         renderCatalog();

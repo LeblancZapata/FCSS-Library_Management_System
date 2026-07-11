@@ -122,18 +122,18 @@ function renderManageCatalog() {
     .join("");
 
   body.querySelectorAll("[data-delete-book]").forEach((btn) => {
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", async () => {
       const id = btn.getAttribute("data-delete-book");
       const hasActiveBorrows = getBorrows().some(
         (br) => br.bookId === id && br.status === "active",
       );
       if (hasActiveBorrows) {
-        alert(
+        await showAlert(
           "This title has copies currently borrowed. It can't be removed until all copies are returned.",
         );
         return;
       }
-      if (!confirm("Remove this book from the catalog?")) return;
+      if (!(await showConfirm("Remove this book from the catalog?"))) return;
       saveBooks(getBooks().filter((b) => b.id !== id));
       renderManageCatalog();
       renderOverview();
@@ -175,7 +175,7 @@ function wireLibrarianForms() {
 
   const addStudentForm = document.getElementById("addStudentForm");
   if (addStudentForm) {
-    addStudentForm.addEventListener("submit", (e) => {
+    addStudentForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const fullName = document.getElementById("newStudentName").value.trim();
       const formLabel = document.getElementById("newStudentForm").value;
@@ -185,13 +185,15 @@ function wireLibrarianForms() {
         .value.trim();
 
       if (!fullName || !formLabel || !classNumber) {
-        alert("Please fill in the student's name, class and class number.");
+        await showAlert(
+          "Please fill in the student's name, class and class number.",
+        );
         return;
       }
 
       const username = generateStudentUsername(formLabel, stream, classNumber);
       if (findAccount(username)) {
-        alert(`An account with username ${username} already exists.`);
+        await showAlert(`An account with username ${username} already exists.`);
         return;
       }
       const password = generatePassword();
@@ -212,7 +214,7 @@ function wireLibrarianForms() {
       addStudentForm.reset();
       renderManageAccounts();
       renderOverview();
-      alert(
+      await showAlert(
         `Account created.\n\nUsername: ${username}\nTemporary password: ${password}\n\nShare these with the student — this password won't be shown again.`,
       );
     });
@@ -220,14 +222,14 @@ function wireLibrarianForms() {
 
   const addLibrarianForm = document.getElementById("addLibrarianForm");
   if (addLibrarianForm) {
-    addLibrarianForm.addEventListener("submit", (e) => {
+    addLibrarianForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const firstName = document.getElementById("newLibName").value.trim();
       const email = document.getElementById("newLibEmail").value.trim();
       const phone = document.getElementById("newLibPhone").value.trim();
 
       if (!firstName) {
-        alert("Please enter the librarian's first name.");
+        await showAlert("Please enter the librarian's first name.");
         return;
       }
 
@@ -250,7 +252,7 @@ function wireLibrarianForms() {
       addLibrarianForm.reset();
       renderManageAccounts();
       renderOverview();
-      alert(
+      await showAlert(
         `Account created.\n\nUsername: ${username}\nTemporary password: ${password}\n\nShare these with the librarian — this password won't be shown again.`,
       );
     });
@@ -297,11 +299,11 @@ function renderManagePickups() {
   });
 
   body.querySelectorAll("[data-cancel-reservation]").forEach((btn) => {
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", async () => {
       if (
-        !confirm(
+        !(await showConfirm(
           "Cancel this reservation and release the copy back to the catalog?",
-        )
+        ))
       )
         return;
       cancelReservation(btn.getAttribute("data-cancel-reservation"));
@@ -376,9 +378,13 @@ function renderManageAccounts() {
     .join("");
 
   body.querySelectorAll("[data-delete-account]").forEach((btn) => {
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", async () => {
       const username = btn.getAttribute("data-delete-account");
-      if (!confirm(`Remove the account ${username}? This cannot be undone.`))
+      if (
+        !(await showConfirm(
+          `Remove the account ${username}? This cannot be undone.`,
+        ))
+      )
         return;
       saveAccounts(getAccounts().filter((a) => a.username !== username));
       renderManageAccounts();
@@ -387,12 +393,12 @@ function renderManageAccounts() {
   });
 
   body.querySelectorAll("[data-reset-password]").forEach((btn) => {
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", async () => {
       const username = btn.getAttribute("data-reset-password");
       if (
-        !confirm(
+        !(await showConfirm(
           `Reset the password for ${username}? Their old password will stop working immediately.`,
-        )
+        ))
       )
         return;
 
@@ -404,7 +410,7 @@ function renderManageAccounts() {
       account.password = newPassword;
       saveAccounts(accounts);
 
-      alert(
+      await showAlert(
         `Password reset for ${username}.\n\nNew temporary password: ${newPassword}\n\nShare this with them directly — it won't be shown again. They can change it themselves afterward from their Profile page.`,
       );
     });

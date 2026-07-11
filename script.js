@@ -151,3 +151,64 @@ if (mobileMenuToggle && mobileNavPanel) {
     mobileMenuToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
   });
 }
+
+/*----- Custom modal helper functions -----*/
+function showConfirm(message) {
+  return new Promise((resolve) => {
+    const overlay = document.getElementById("customModalOverlay");
+    const msgEl = document.getElementById("customModalMessage");
+    const cancelBtn = document.getElementById("customModalCancel");
+    const confirmBtn = document.getElementById("customModalConfirm");
+    if (!overlay) {
+      resolve(window.confirm(message));
+      return;
+    }
+
+    msgEl.textContent = message;
+    cancelBtn.style.display = "inline-block";
+    overlay.classList.remove("hidden-tab");
+
+    function cleanup(result) {
+      overlay.classList.add("hidden-tab");
+      confirmBtn.removeEventListener("click", onConfirm);
+      cancelBtn.removeEventListener("click", onCancel);
+      resolve(result);
+    }
+    function onConfirm() {
+      cleanup(true);
+    }
+    function onCancel() {
+      cleanup(false);
+    }
+    confirmBtn.addEventListener("click", onConfirm);
+    cancelBtn.addEventListener("click", onCancel);
+  });
+}
+
+function showAlert(message) {
+  return new Promise((resolve) => {
+    const overlay = document.getElementById("customModalOverlay");
+    const msgEl = document.getElementById("customModalMessage");
+    const cancelBtn = document.getElementById("customModalCancel");
+    const confirmBtn = document.getElementById("customModalConfirm");
+    if (!overlay) {
+      window.alert(message);
+      resolve();
+      return;
+    }
+
+    msgEl.textContent = message;
+    cancelBtn.style.display = "none";
+    overlay.classList.remove("hidden-tab");
+
+    function cleanup() {
+      overlay.classList.add("hidden-tab");
+      confirmBtn.removeEventListener("click", onOk);
+      resolve();
+    }
+    function onOk() {
+      cleanup();
+    }
+    confirmBtn.addEventListener("click", onOk);
+  });
+}
