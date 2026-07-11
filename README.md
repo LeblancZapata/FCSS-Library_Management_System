@@ -2,8 +2,6 @@
 
 This is a browser-based library management system for my high school, Franky Comprehensive Secondary School (FCSS), where students can search for books, borrow them, and read books online. Everything runs in the browser, using localStorage to store accounts, books, and borrow records.
 
----
-
 ## Why I Made This
 
 FCSS already had a library, but it wasn't easy to use. Books were scattered, hard to search, and it felt more like a shelf of textbooks than somewhere you'd want to sit and read. I started reading myself only a month ago, after realizing my English needed work, and _Atomic Habits_ was the book that made me enjoy reading for the first time. I built this because I believe an organized, easy-to-search library makes it simple for students to explore and find a book that actually interests them, so more people get to enjoy reading during high school.
@@ -12,23 +10,25 @@ FCSS already had a library, but it wasn't easy to use. Books were scattered, har
 
 ## Screenshots
 
+A quick look at how the different pages actually turned out:
+
 **Librarian Dashboard**
-![Librarian Dashboard](screenshots/librarian_dashboard.png)
+![Librarian Dashboard](librarian_dashboard.png)
 
 **Student Home**
-![Student Home](screenshots/student_home.png)
+![Student Home](student_home.png)
 
 **Physical Book Catalog**
-![Physical Book Catalog](screenshots/physical_catalog.png)
+![Physical Book Catalog](physical_catalog.png)
 
 **Online Book Collection**
-![Online Book Collection](screenshots/online_catalog.png)
+![Online Book Collection](online_catalog.png)
 
 **Student Profile**
-![Student Profile](screenshots/student_profile.png)
+![Student Profile](student_profile.png)
 
 **Mobile View**
-![Mobile View](screenshots/mobile_view.png)
+![Mobile View](mobile_view.png)
 
 ---
 
@@ -58,6 +58,7 @@ FCSS already had a library, but it wasn't easy to use. Books were scattered, har
 | Role      | Username   | Password        |
 | --------- | ---------- | --------------- |
 | Student   | `F5A12`    | `Student@123`   |
+| Student   | `F3B35`    | `Student@123`   |
 | Librarian | `L001Elad` | `Librarian@123` |
 
 ---
