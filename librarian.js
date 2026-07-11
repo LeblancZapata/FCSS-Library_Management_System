@@ -331,7 +331,7 @@ function renderManageBorrows() {
           <td>${account ? account.fullName : b.username}</td>
           <td>${formatDate(b.borrowDate)}</td>
           <td>${formatDate(b.dueDate)}</td>
-          <td>${statusPill(status)}</td>
+          <td>${statusPill(status)}${status === "overdue" ? ` <strong>Fine: ${calculateFine(b)} FCFA</strong>` : ""}</td>
           <td><button type="button" class="btn-action btn-primary" data-return="${b.id}">Mark Returned</button></td>
         </tr>`;
     })

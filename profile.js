@@ -124,7 +124,7 @@ function renderStudentBorrowing(account) {
           let dueCol = formatDate(b.dueDate);
           if (status === "overdue") {
             pillClass = "pill-overdue";
-            label = "Overdue";
+            label = `Overdue — Fine: ${calculateFine(b)} FCFA`;
           } else if (status === "reserved") {
             pillClass = "pill-reserved";
             label = "Awaiting Pickup";

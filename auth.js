@@ -1,4 +1,5 @@
 /* ===== FCSS Library — Auth & Session ===== */
+const SESSION_TIMEOUT_MS = 30 * 60 * 1000; // 30 minutes of inactivity
 
 function getSession() {
   const raw = localStorage.getItem(DB_KEYS.session);
@@ -6,7 +7,10 @@ function getSession() {
 }
 
 function setSession(username, role) {
-  localStorage.setItem(DB_KEYS.session, JSON.stringify({ username, role }));
+  localStorage.setItem(
+    DB_KEYS.session,
+    JSON.stringify({ username, role, loginTime: Date.now() }),
+  );
 }
 
 function clearSession() {
@@ -33,6 +37,14 @@ function requireAuth(allowedRoles) {
     window.location.href = "login.html";
     return null;
   }
+  if (Date.now() - session.loginTime > SESSION_TIMEOUT_MS) {
+    clearSession();
+    window.location.href = "login.html";
+    return null;
+  }
+  session.loginTime = Date.now();
+  localStorage.setItem(DB_KEYS.session, JSON.stringify(session));
+
   if (allowedRoles && !allowedRoles.includes(session.role)) {
     window.location.href = "index.html";
     return null;

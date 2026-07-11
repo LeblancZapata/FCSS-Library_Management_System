@@ -474,6 +474,16 @@ function reservationDeadline(borrow) {
 const MAX_BOOKS_PER_STUDENT = 3;
 const LOAN_PERIOD_DAYS = 14;
 const RESERVATION_HOLD_HOURS = 48;
+const OVERDUE_FINE_PER_DAY = 100; // FCFA per day late
+
+function calculateFine(borrow) {
+  if (borrowStatus(borrow) !== "overdue") return 0;
+  const due = new Date(borrow.dueDate);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const daysLate = Math.floor((today - due) / (1000 * 60 * 60 * 24));
+  return daysLate * OVERDUE_FINE_PER_DAY;
+}
 
 function heldBorrowsFor(username) {
   return getBorrows().filter(
@@ -501,6 +511,16 @@ function reserveBook(username, bookId) {
       ok: false,
       reason: "You already have this book, or a pending reservation for it.",
     };
+  const hasOverdueBook = getBorrows().some(
+    (b) => b.username === username && borrowStatus(b) === "overdue",
+  );
+  if (hasOverdueBook) {
+    return {
+      ok: false,
+      reason:
+        "You have an overdue book. Please return it before reserving another.",
+    };
+  }
 
   if (heldBorrowsFor(username).length >= MAX_BOOKS_PER_STUDENT) {
     return {
