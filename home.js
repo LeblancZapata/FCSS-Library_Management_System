@@ -47,8 +47,7 @@ function wireStudentSidebar() {
     if (btn) btn.addEventListener("click", () => (window.location.href = url));
   };
   go("sbSearch", "catalog.html");
-  go("sbBorrow", "catalog.html");
-  go("sbReturn", "profile.html");
+  go("sbBorrow", "catalog.html#catalog");
   go("sbOnline", "catalog.html#online");
   go("sbManage", "profile.html");
 }

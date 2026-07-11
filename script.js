@@ -166,10 +166,10 @@ function showConfirm(message) {
 
     msgEl.textContent = message;
     cancelBtn.style.display = "inline-block";
-    overlay.classList.remove("hidden-tab");
+    overlay.style.display = "flex";
 
     function cleanup(result) {
-      overlay.classList.add("hidden-tab");
+      overlay.style.display = "none";
       confirmBtn.removeEventListener("click", onConfirm);
       cancelBtn.removeEventListener("click", onCancel);
       resolve(result);
@@ -199,10 +199,10 @@ function showAlert(message) {
 
     msgEl.textContent = message;
     cancelBtn.style.display = "none";
-    overlay.classList.remove("hidden-tab");
+    overlay.style.display = "flex";
 
     function cleanup() {
-      overlay.classList.add("hidden-tab");
+      overlay.style.display = "none";
       confirmBtn.removeEventListener("click", onOk);
       resolve();
     }
